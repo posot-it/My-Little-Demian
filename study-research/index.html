@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>홍길동 | 2D Materials & Process Lab Note</title>
+  <!-- Pretendard & JetBrains Mono 폰트 로드 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grid: #f4f1ea;
+      --grid-line: rgba(43, 91, 132, 0.09);
+      --paper-bg: #fffdf9;
+      --paper-sub: #f9f6ef;
+      --ink-main: #1e242b;
+      --ink-muted: #525d68;
+      --border-ink: #2c353d;
+      --accent-blue: #235789;     /* 연구/학술 포인트 */
+      --accent-teal: #216869;     /* 실험실 도구 포인트 */
+      --highlight: #f7e199;       /* 형광펜 밑줄 */
+      --tape-color: rgba(235, 226, 203, 0.75);
+      --shadow-paper: 3px 4px 0px rgba(44, 53, 61, 0.14);
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink-main);
+      background-color: var(--bg-grid);
+      /* 모눈종이(실험노트) 패턴 */
+      background-image: 
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* 상단 노트북 헤더 & 인덱스 탭 네비게이션 */
+    header {
+      margin-bottom: 28px;
+    }
+
+    .notebook-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 2px solid var(--border-ink);
+      padding-bottom: 0;
+    }
+
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      background: #e9e3d5;
+      color: var(--ink-muted);
+      border: 1.5px solid var(--border-ink);
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      background: #f3efe6;
+      color: var(--ink-main);
+    }
+
+    .tab-btn.active {
+      background: var(--paper-bg);
+      color: var(--ink-main);
+      transform: translateY(2px);
+      padding-bottom: 12px;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.04);
+    }
+
+    .tab-btn.external {
+      margin-left: auto;
+      background: transparent;
+      border-style: dashed;
+      font-size: 0.88rem;
+    }
+
+    /* 종이 카드 기본 스타일 */
+    .paper-card {
+      background: var(--paper-bg);
+      border: 1.5px solid var(--border-ink);
+      border-radius: 4px;
+      padding: 28px;
+      box-shadow: var(--shadow-paper);
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    /* 마스킹 테이프 장식 */
+    .tape::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 110px;
+      height: 22px;
+      background: var(--tape-color);
+      border-left: 1px dashed rgba(0,0,0,0.12);
+      border-right: 1px dashed rgba(0,0,0,0.12);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5px dashed #cbd2d9;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      background: var(--paper-sub);
+      border: 1px solid var(--border-ink);
+      border-radius: 3px;
+    }
+
+    /* 히어로 카드 (대학원 컨택 최적화) */
+    .hero-role {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent-blue);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .highlight {
+      background: linear-gradient(180deg, transparent 55%, var(--highlight) 55%);
+      padding: 0 2px;
+    }
+
+    .hero-desc {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+      max-width: 740px;
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      background: var(--paper-sub);
+      border: 1px solid #b8c2cc;
+      border-radius: 3px;
+      color: var(--ink-main);
+    }
+
+    .tag.primary {
+      background: #eaf1f8;
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-ink);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 2px 2px 0px var(--border-ink);
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .btn-teal {
+      background: var(--accent-teal);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: var(--paper-bg);
+      color: var(--ink-main);
+    }
+
+    /* 리스트 & 그리드 레이아웃 */
+    .note-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .note-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: var(--paper-sub);
+      border: 1px solid #cbd2d9;
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 3px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s ease;
+    }
+
+    .note-item:hover {
+      background: #f0ece1;
+    }
+
+    .note-item-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 3px;
+    }
+
+    .note-item-meta {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+    }
+
+    .note-type {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-blue);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    /* 프로젝트 카드 그리드 */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      background: var(--paper-bg);
+      border: 1.5px solid var(--border-ink);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      box-shadow: 2px 3px 0px rgba(44, 53, 61, 0.1);
+    }
+
+    .project-thumb {
+      height: 110px;
+      background-color: #eef3f7;
+      background-image: radial-gradient(#b8c7d4 1px, transparent 1px);
+      background-size: 12px 12px;
+      border-bottom: 1.5px solid var(--border-ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-blue);
+    }
+
+    .project-body {
+      padding: 18px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .why-box {
+      background: #fdf8e7;
+      border-left: 3px solid #d9a036;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: #4a3f28;
+      margin-bottom: 16px;
+      margin-top: auto;
+    }
+
+    .why-box strong {
+      display: block;
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      color: #9c6b14;
+      margin-bottom: 2px;
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .project-actions .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 7px 10px;
+      font-size: 0.83rem;
+    }
+
+    /* About 테이블 스타일 */
+    .cv-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 0.93rem;
+    }
+
+    .cv-table th, .cv-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #d9e0e6;
+      vertical-align: top;
+    }
+
+    .cv-table th {
+      width: 140px;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    /* 뷰 전환 제어 */
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 36px;
+    }
+
+    @media (max-width: 640px) {
+      .tab-btn.external { margin-left: 0; }
+      .hero-title { font-size: 1.35rem; }
+      .cv-table th { width: 100px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- 상단 노트 메타 정보 및 탭 메뉴 -->
+  <header>
+    <div class="notebook-meta">
+      <span>LAB NOTEBOOK // VOL. 2026</span>
+      <span>[홍길동 · Dept. of Chemistry]</span>
+    </div>
+    <nav class="nav-tabs" aria-label="메인 메뉴">
+      <button class="tab-btn active" onclick="switchTab('home', this)">Home</button>
+      <button class="tab-btn" onclick="switchTab('lab', this)">Lab / Projects</button>
+      <button class="tab-btn" onclick="switchTab('about', this)">About & CV</button>
+      <!-- Quartz 노트 및 유튜브는 외부 링크/서브도메인 연결 구조 반영 -->
+      <a href="#quartz-notes" class="tab-btn external" onclick="alert('2단계에서 배포할 Quartz 노트(notes.내이름.dev)로 연결됩니다.')">Research Notes (Quartz) ↗</a>
+      <a href="https://youtube.com" target="_blank" rel="noopener" class="tab-btn external">Vlog ↗</a>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       VIEW 1: HOME (대학원 컨택 우선 - 연구 방향 + 노트 + 대표 도구)
+       ========================================================= -->
+  <main id="view-home" class="view-section active">
+    <!-- 1. 프로필 & 연구 방향 카드 -->
+    <section class="paper-card tape">
+      <div class="hero-role">UNDERGRADUATE RESEARCHER CANDIDATE · CHEMISTRY</div>
+      <h1 class="hero-title">
+        2D 소재와 반도체 공정을 공부하며,<br />
+        <span class="highlight">필요한 실험·학습 도구는 직접 만들어 쓰는</span> 화학과 학생입니다.
+      </h1>
+      <p class="hero-desc">
+        Graphene과 Carbon Nanotube(CNT)의 합성 및 화학기상증착(CVD) 공정 제어에 깊은 관심을 두고 있습니다. 
+        논문과 전공 지식을 옵시디언 그래프로 구조화해 기록하고, 실험실과 공부 현장에서 겪는 비효율을 웹 기반 시뮬레이션 도구로 직접 해결합니다.
+      </p>
+
+      <div class="tag-group">
+        <span class="tag primary">#2D_Materials</span>
+        <span class="tag primary">#Graphene</span>
+        <span class="tag primary">#CNT</span>
+        <span class="tag primary">#CVD_Process</span>
+        <span class="tag">#Obsidian_Knowledge_Graph</span>
+        <span class="tag">#Web_Lab_Tools</span>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-primary" onclick="switchTab('about', document.querySelectorAll('.tab-btn')[2])">
+          학력 및 CV 보기
+        </button>
+        <a href="#quartz-notes" class="btn btn-outline" onclick="alert('2단계에서 연결될 Peak of Mountain 공개 노트(Hub Note)로 이동합니다.')">
+          연구 노트 그래프 보기 ↗
+        </a>
+        <button class="btn btn-outline" onclick="copyEmail()">
+          이메일 복사 (your.email@univ.ac.kr)
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. 연구 노트 하이라이트 (교수님 컨택 시 핵심 어필 영역) -->
+    <section class="paper-card">
+      <div class="section-header">
+        <h2 class="section-title">📌 Research Notes (Peak of Mountain)</h2>
+        <span class="section-badge">Obsidian → Quartz</span>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 14px;">
+        2D 소재 및 박막 공정 학습 내용을 개념(Concept)·소재(Material)·공정(Process) 단위로 연결한 공개 연구 노트입니다.
+      </p>
+      <div class="note-list">
+        <a href="#hub-cnt" class="note-item" onclick="alert('Quartz의 09 Hub Note: CNT Research 페이지로 연결됩니다.')">
+          <div>
+            <div class="note-item-title"><span class="note-type">[HUB]</span>CNT Research Map: 합성 메커니즘부터 분산·소자 응용까지</div>
+            <div class="note-item-meta">분야 전체 구조를 조망하는 허브 노트 · 하위 개념 노트 14개 연결</div>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.85rem;">→</span>
+        </a>
+
+        <a href="#process-cvd" class="note-item" onclick="alert('Quartz의 CVD 공정 노트 페이지로 연결됩니다.')">
+          <div>
+            <div class="note-item-title"><span class="note-type">[PROCESS]</span>Thermal CVD 기반 Graphene 성장에서 촉매 기판과 온도 프로파일의 역할</div>
+            <div class="note-item-meta">Cu/Ni 촉매 용해도 차이 및 결정립 크기 제어 변수 정리</div>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.85rem;">→</span>
+        </a>
+
+        <a href="#review-transfer" class="note-item" onclick="alert('Quartz의 논문 Mini Review 노트 페이지로 연결됩니다.')">
+          <div>
+            <div class="note-item-title"><span class="note-type">[MINI REVIEW]</span>2D 소재 습식 전사(Wet Transfer) 공정의 PMMA 잔류물 최소화 전략</div>
+            <div class="note-item-meta">핵심 논문 3편 비교 요약 및 공정 개선 아이디어 노트</div>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.85rem;">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. 대표 Lab / Projects 3개 요약 -->
+    <section class="paper-card">
+      <div class="section-header">
+        <h2 class="section-title">🧪 Built Lab Tools (직접 만든 도구)</h2>
+        <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;" onclick="switchTab('lab', document.querySelectorAll('.tab-btn')[1])">
+          전체 보기 →
+        </button>
+      </div>
+      <div class="project-grid">
+        <!-- 카드 1 -->
+        <article class="project-card">
+          <div class="project-thumb">
+            [SIMULATION // 01]<br />화학분석기능사 작업형<br />프로토콜 시뮬레이터
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">화분기 작업형 시뮬</h3>
+            <p class="project-desc">표준용액 제조부터 적정·분광광도계 측정까지 실기 순서를 웹에서 연습하는 시뮬레이션</p>
+            <div class="why-box">
+              <strong>WHY I BUILT THIS</strong>
+              실기 작업형 순서를 책으로만 외우기 힘들어, 직접 클릭하며 손에 익히려고 구현했습니다.
+            </div>
+            <div class="project-actions">
+              <a href="/lab/hwabungi" class="btn btn-teal">바로 해보기 ↗</a>
+              <a href="#blog-1" class="btn btn-outline">제작기</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 카드 2 -->
+        <article class="project-card">
+          <div class="project-thumb">
+            [SIMULATION // 02]<br />Pipette Filler<br />조작 타이밍 연습기
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">피펫필러 연습 페이지</h3>
+            <p class="project-desc">A·S·E 밸브 조작과 메니스커스 눈금 맞춤 감각을 익히는 인터랙티브 연습 도구</p>
+            <div class="why-box">
+              <strong>WHY I BUILT THIS</strong>
+              실험실 밖에서도 정량 피펫팅의 흡입·배출 감각을 반복 연습할 수 있도록 만들었습니다.
+            </div>
+            <div class="project-actions">
+              <a href="/lab/pipette" class="btn btn-teal">바로 해보기 ↗</a>
+              <a href="#blog-2" class="btn btn-outline">제작기</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 카드 3 -->
+        <article class="project-card">
+          <div class="project-thumb">
+            [SIMULATION // 03]<br />Undergrad Lab<br />상황 판단 테스트
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">학부연구생 테스트/시뮬</h3>
+            <p class="project-desc">랩 미팅, 시약 관리, 장비 트러블슈팅 등 연구실 일상을 시나리오로 체험하는 웹 게임</p>
+            <div class="why-box">
+              <strong>WHY I BUILT THIS</strong>
+              연구실 생활에서 마주치는 의사결정 상황을 미리 시뮬레이션해보고자 기획했습니다.
+            </div>
+            <div class="project-actions">
+              <a href="/lab/undergrad" class="btn btn-teal">바로 해보기 ↗</a>
+              <a href="#blog-3" class="btn btn-outline">제작기</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: LAB / PROJECTS (전체 프로젝트 상세 카드)
+       ========================================================= -->
+  <section id="view-lab" class="view-section">
+    <div class="paper-card">
+      <div class="section-header">
+        <h2 class="section-title">🧪 Lab / Projects Archive</h2>
+        <span class="section-badge">Interactive Web Tools</span>
+      </div>
+      <p style="font-size: 0.92rem; color: var(--ink-muted); margin-bottom: 20px;">
+        비전공자이지만 AI 협업과 웹 기술을 활용해 <strong>실제로 작동하는 학습·실험 보조 도구</strong>를 만듭니다. 각 카드를 눌러 바로 실행해 볼 수 있습니다.
+      </p>
+
+      <div class="project-grid">
+        <!-- 카드 1 -->
+        <article class="project-card">
+          <div class="project-thumb">
+            [LAB / HWABUNGI]<br />Titration & UV-Vis<br />Workflow Simulator
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">화분기 작업형 시뮬레이터</h3>
+            <p class="project-desc">기구 세척, 표준용액 조제, 검량선 작성 및 미지시료 농도 산출 과정을 단계별로 구현했습니다.</p>
+            <div class="why-box">
+              <strong>WHY I BUILT THIS</strong>
+              실기 작업형 순서를 외우기 힘들어서, 오답 피드백이 즉시 나오는 종이 카드형 시뮬레이터를 직접 만들었습니다.
+            </div>
+            <div class="project-actions">
+              <a href="/lab/hwabungi" class="btn btn-teal">바로 해보기 ↗</a>
+              <a href="#blog-1" class="btn btn-outline">제작기 읽기</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 카드 2 -->
+        <article class="project-card">
+          <div class="project-thumb">
+            [LAB / PIPETTE]<br />Meniscus & Valve<br />Control Trainer
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">피펫필러 연습 페이지</h3>
+            <p class="project-desc">고무 필러의 공기 배출(A), 용액 흡입(S), 배출(E) 버튼 조작과 용액 수위 변화를 시각화했습니다.</p>
+            <div class="why-box">
+              <strong>WHY I BUILT THIS</strong>
+              기초 분석실험에서 용액이 필러 안으로 빨려 들어가는 실수를 줄이기 위해 연습용으로 제작했습니다.
+            </div>
+            <div class="project-actions">
+              <a href="/lab/pipette" class="btn btn-teal">바로 해보기 ↗</a>
+              <a href="#blog-2" class="btn btn-outline">제작기 읽기</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 카드 3 -->
+        <article class="project-card">
+          <div class="project-thumb">
+            [LAB / UNDERGRAD]<br />Research Lab<br />Survival & Decision Sim
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">학부연구생 테스트 / 시뮬</h3>
+            <p class="project-desc">실험 데이터 기록 습관, 선배·교수님과의 커뮤니케이션, 안전 수칙을 선택지 형태로 풀어낸 테스트입니다.</p>
+            <div class="why-box">
+              <strong>WHY I BUILT THIS</strong>
+              학부연구생 진입을 준비하며 연구실 문화와 실험 태도를 재미있게 점검하고자 만들었습니다.
+            </div>
+            <div class="project-actions">
+              <a href="/lab/undergrad" class="btn btn-teal">바로 해보기 ↗</a>
+              <a href="#blog-3" class="btn btn-outline">제작기 읽기</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3: ABOUT & CV (교수님·채용 담당자용)
+       ========================================================= -->
+  <section id="view-about" class="view-section">
+    <div class="paper-card">
+      <div class="section-header">
+        <h2 class="section-title">📄 About & Curriculum Vitae</h2>
+        <a href="#cv-pdf" class="btn btn-primary" style="padding: 5px 12px; font-size: 0.82rem;" onclick="alert('여기에 실제 CV PDF 파일 경로(/assets/CV_이름.pdf)를 연결하세요.')">
+          CV PDF 다운로드 ↓
+        </a>
+      </div>
+
+      <table class="cv-table">
+        <tbody>
+          <tr>
+            <th>NAME / AFFILIATION</th>
+            <td><strong>홍길동</strong> · OO대학교 화학과 학부 재학 (2027년 2월 졸업 예정)</td>
+          </tr>
+          <tr>
+            <th>RESEARCH INTERESTS</th>
+            <td>
+              • <strong>2D Materials & Carbon Nanomaterials:</strong> Graphene, Carbon Nanotubes (CNT)<br />
+              • <strong>Thin Film Process:</strong> Chemical Vapor Deposition (CVD) 성장 제어 및 전사(Transfer) 공정<br />
+              • <strong>Characterization:</strong> Raman Spectroscopy, SEM, AFM, UV-Vis 기반 물성 분석
+            </td>
+          </tr>
+          <tr>
+            <th>CERTIFICATIONS</th>
+            <td>
+              • <strong>화학분석기사</strong> (또는 취득 예정/필기 합격 등 현재 상태 기재)<br />
+              • 위험물산업기사 / 기타 보유 자격증 기재
+            </td>
+          </tr>
+          <tr>
+            <th>TOOLS & SKILLS</th>
+            <td>
+              • <strong>Knowledge Management:</strong> Obsidian (Zettelkasten 기반 연구 노트 체계 구축)<br />
+              • <strong>Prototyping & Data:</strong> HTML/CSS/JS, Python 기초 데이터 시각화, LLM 기반 웹 도구 제작
+            </td>
+          </tr>
+          <tr>
+            <th>CONTACT</th>
+            <td>
+              • Email: <code>your.email@univ.ac.kr</code><br />
+              • GitHub: <code>github.com/your-id</code><br />
+              • Research Notes: <code>notes.내이름.dev</code> (예정)
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 홍길동 · Built as a Digital Lab Notebook.
+  </footer>
+</div>
+
+<script>
+  // 단일 파일 내에서 Home / Lab / About 탭 전환
+  function switchTab(viewName, btnElement) {
+    document.querySelectorAll('.view-section').forEach(sec => {
+      sec.classList.remove('active');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+
+    document.getElementById('view-' + viewName).classList.add('active');
+    if (btnElement && btnElement.classList.contains('tab-btn')) {
+      btnElement.classList.add('active');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 이메일 원클릭 복사 기능 (교수님 컨택 편의용)
+  function copyEmail() {
+    const email = "your.email@univ.ac.kr";
+    navigator.clipboard.writeText(email).then(() => {
+      alert("이메일 주소가 복사되었습니다: " + email);
+    });
+  }
+</script>
+
+</body>
+</html>
