@@ -213,9 +213,16 @@
         비전공자이지만 AI 협업과 웹 기술을 활용해 <strong>실제로 작동하는 학습·실험 보조 도구</strong>를 만듭니다. 각 카드를 눌러 바로 실행해 볼 수 있습니다.
       </p>
 
-      <div class="project-grid">
+      <div class="filter-bar" role="group" aria-label="프로젝트 분류">
+        <button class="filter-chip active" data-filter="all" aria-pressed="true">전체 <span class="filter-count"></span></button>
+        <button class="filter-chip" data-filter="cert" aria-pressed="false">자격증 실기 <span class="filter-count"></span></button>
+        <button class="filter-chip" data-filter="lab" aria-pressed="false">실험실 연습 <span class="filter-count"></span></button>
+        <button class="filter-chip" data-filter="notes" aria-pressed="false">지식 노트 <span class="filter-count"></span></button>
+      </div>
+
+      <div class="project-grid" data-filter-target>
         <!-- 카드 1 -->
-        <article class="project-card">
+        <article class="project-card" data-cat="cert">
           <div class="project-thumb">
             [LAB / HWABUNGI]<br />Titration & UV-Vis<br />Workflow Simulator
           </div>
@@ -234,7 +241,7 @@
         </article>
 
         <!-- 카드 2 -->
-        <article class="project-card">
+        <article class="project-card" data-cat="lab">
           <div class="project-thumb">
             [LAB / PIPETTE]<br />Meniscus & Valve<br />Control Trainer
           </div>
@@ -253,7 +260,7 @@
         </article>
 
         <!-- 카드 3 -->
-        <article class="project-card">
+        <article class="project-card" data-cat="lab">
           <div class="project-thumb">
             [LAB / UNDERGRAD]<br />Research Lab<br />Survival & Decision Sim
           </div>
@@ -272,7 +279,7 @@
         </article>
 
         <!-- 카드 4 -->
-        <article class="project-card">
+        <article class="project-card" data-cat="cert">
           <div class="project-thumb">
             [LAB / PT-TEST]<br />Written Exam<br />Question Bank
           </div>
@@ -291,7 +298,7 @@
         </article>
 
         <!-- 카드 5: Peak of Mountain (연구 지식 그래프) -->
-        <article class="project-card">
+        <article class="project-card" data-cat="notes">
           <div class="project-thumb">
             [KNOWLEDGE GRAPH // 05]<br />Peak of Mountain<br />2D Materials & CVD Archive
           </div>
@@ -310,7 +317,7 @@
         </article>
         
         <!-- 카드 6: Peak of Mountain (연구 지식 그래프) -->
-        <article class="project-card">
+        <article class="project-card" data-cat="notes">
           <div class="project-thumb">
             [KNOWLEDGE GRAPH // 06]<br />Peak of Mountain<br />2D Materials & CVD Archive
           </div>
