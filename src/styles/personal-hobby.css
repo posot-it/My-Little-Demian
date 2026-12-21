@@ -1,0 +1,303 @@
+/* 개인 취미 공책: 블로그 · 유튜브 · 게임 카드 */
+
+/* 블로그·유튜브 색 */
+.btn-blog { background: #1f9e55; color: #fff; }
+.btn-yt { background: #d9362b; color: #fff; }
+
+/* 취미 세 가지 카드 */
+.hobby-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+.hobby-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-bg);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 2px 3px 0 rgba(44, 53, 61, 0.1);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.hobby-card:hover { transform: translate(-2px, -2px); box-shadow: 4px 5px 0 rgba(44, 53, 61, 0.18); }
+.reveal.is-visible.hobby-card {
+  transition: opacity 0.4s ease var(--reveal-delay, 0ms), transform 0.18s ease, box-shadow 0.18s ease;
+}
+.reveal.is-visible.hobby-card:hover { transform: translate(-2px, -2px); }
+.hobby-visual {
+  height: 130px;
+  border-bottom: 1.5px solid var(--border-ink);
+  position: relative;
+  overflow: hidden;
+}
+.hobby-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+.hobby-kicker { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); }
+.hobby-kicker b { color: var(--accent); }
+.hobby-title { font-size: 1.1rem; font-weight: 800; margin: 2px 0 6px; }
+.hobby-desc { font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 14px; }
+.hobby-actions { display: flex; gap: 8px; margin-top: auto; }
+.hobby-actions .btn { flex: 1; justify-content: center; padding: 7px 10px; font-size: 0.83rem; }
+
+/* 블로그: 줄 공책 */
+.hobby-blog .hobby-visual {
+  background: #f3faf5 repeating-linear-gradient(transparent 0 25px, #cfe6d6 25px 26px);
+  padding: 22px 22px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.hv-line { display: block; height: 8px; border-radius: 4px; background: #9fcfb1; }
+.hv-line.w80 { width: 80%; }
+.hv-line.w60 { width: 60%; }
+.hv-line.w90 { width: 90%; }
+.hv-line.w40 { width: 40%; }
+.hv-pen {
+  position: absolute;
+  right: 18px;
+  bottom: 10px;
+  font-size: 2rem;
+  color: #1f9e55;
+  transition: transform 0.3s ease;
+}
+.hobby-blog:hover .hv-pen { transform: translate(-10px, -4px) rotate(-12deg); }
+
+/* 유튜브: 플레이어 */
+.hobby-yt .hobby-visual {
+  background: radial-gradient(circle at 30% 20%, #4a3a3a, #231b1b 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hv-play {
+  width: 54px;
+  height: 38px;
+  border-radius: 10px;
+  background: #d9362b;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+.hobby-yt:hover .hv-play { transform: scale(1.12); }
+.hv-bar {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+}
+.hv-bar span {
+  display: block;
+  width: 38%;
+  height: 100%;
+  background: #d9362b;
+  border-radius: 2px;
+  transition: width 1.2s ease;
+}
+.hobby-yt:hover .hv-bar span { width: 72%; }
+
+/* 게임: 썸네일 모자이크 */
+.hobby-game .hobby-visual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--border-ink);
+}
+.hobby-game .hobby-visual img {
+  width: 100%;
+  height: 64px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.hobby-game:hover .hobby-visual img { transform: scale(1.06); }
+
+/* 유튜브 최신 영상 (누르면 그 자리에서 재생) */
+.yt-player {
+  aspect-ratio: 16 / 9;
+  border: 1.5px solid var(--border-ink);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #231b1b;
+}
+.yt-player iframe { width: 100%; height: 100%; border: 0; display: block; }
+.yt-facade {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 40%, #4a3a3a, #1b1515 75%);
+  color: #fffdf9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+}
+.yt-play {
+  width: 64px;
+  height: 46px;
+  border-radius: 12px;
+  background: #d9362b;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  transition: transform 0.2s ease;
+}
+.yt-facade:hover .yt-play { transform: scale(1.1); }
+.yt-facade strong { font-size: 1.05rem; }
+.yt-hint { font-family: var(--font-mono); font-size: 0.75rem; opacity: 0.7; }
+
+/* 채널 소개 (Blog·Vlog 탭) */
+.channel-hero {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 20px;
+  border: 1.5px solid var(--border-ink);
+  border-radius: 4px;
+  text-decoration: none;
+  color: inherit;
+  margin-bottom: 24px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.channel-hero:hover { transform: translate(-2px, -2px); box-shadow: 4px 5px 0 rgba(44, 53, 61, 0.18); }
+.ch-blog { background: #f3faf5; }
+.ch-yt { background: #fdf1ef; }
+.ch-mark {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+.ch-blog .ch-mark { background: #1f9e55; }
+.ch-yt .ch-mark { background: #d9362b; font-size: 1.1rem; }
+.ch-text { display: flex; flex-direction: column; }
+.ch-text strong { font-size: 1.1rem; }
+.ch-text small { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-muted); margin-bottom: 4px; }
+.ch-text span { font-size: 0.9rem; color: var(--ink-muted); }
+.ch-go { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+.ch-blog .ch-go { color: #1f9e55; }
+.ch-yt .ch-go { color: #d9362b; }
+
+.sub-title { font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
+.topic-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.topic-note {
+  background: #fff8df;
+  border: 1px solid #e6d3a3;
+  padding: 12px 14px;
+  box-shadow: 2px 3px 0 rgba(44, 53, 61, 0.08);
+  transform: rotate(-0.5deg);
+}
+.topic-note:nth-child(even) { transform: rotate(0.6deg); background: #f3faf5; border-color: #cfe6d6; }
+.topic-note p { font-size: 0.84rem; color: var(--ink-muted); }
+
+/* 연락·채널 */
+.find-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.find-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--paper-sub);
+  border: 1px solid var(--entry-border);
+  border-radius: 4px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.find-link:hover { transform: translateY(-2px); border-color: var(--border-ink); }
+.find-link span:last-child { display: flex; flex-direction: column; }
+.find-link small { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); }
+.find-icon {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+.fi-blog { background: #1f9e55; font-size: 1.1rem; }
+.fi-yt { background: #d9362b; }
+.fi-gh { background: var(--border-ink); }
+
+/* Games 탭 위 작은 시리즈 책장 */
+.series-shelf.compact { margin-bottom: 22px; }
+.series-shelf.compact .series-spine { min-height: 0; padding: 10px 12px 14px; }
+.series-shelf.compact .series-spine strong { font-size: 0.92rem; }
+.series-shelf.compact .series-sub { font-size: 0.75rem; }
+
+@media (max-width: 640px) {
+  .channel-hero { grid-template-columns: auto 1fr; }
+  .ch-go { grid-column: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hobby-card, .find-link, .channel-hero, .hv-pen, .hv-play, .hv-bar span, .yt-play,
+  .hobby-game .hobby-visual img { transition: none; }
+}
+
+/* All 탭: 블로그 & 유튜브 나란히 */
+.bv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.bv-col { display: flex; flex-direction: column; gap: 12px; }
+.bv-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-ink);
+  border-radius: 4px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.18s ease;
+}
+.bv-head:hover { transform: translateY(-2px); }
+.bv-head span:last-child { display: flex; flex-direction: column; }
+.bv-head small { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); }
+.bv-topics { list-style: none; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.bv-topics li {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px 14px;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  background: #f3faf5;
+  border: 1px solid #cfe6d6;
+  border-left: 4px solid #1f9e55;
+  border-radius: 3px;
+}
+.bv-topics b { color: var(--ink-main); font-size: 0.92rem; }
+@media (max-width: 720px) {
+  .bv-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .bv-head { transition: none; } }
