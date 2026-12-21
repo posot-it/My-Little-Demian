@@ -1,0 +1,44 @@
+/* =========================================================
+   공통 토큰 & 리셋 — 세 페이지(표지·연구·개인)가 함께 씁니다.
+   페이지마다 다른 값은 각 페이지 CSS에서 :root 변수만 덮어씁니다.
+   ========================================================= */
+:root {
+  --bg-grid: #f4f1ea;
+  --grid-line: rgba(43, 91, 132, 0.09);
+  --paper-bg: #fffdf9;
+  --paper-sub: #f9f6ef;
+  --ink-main: #1e242b;
+  --ink-muted: #525d68;
+  --border-ink: #2c353d;
+  --highlight: #f7e199;
+  --tape-color: rgba(235, 226, 203, 0.8);
+  --shadow-paper: 3px 4px 0px rgba(44, 53, 61, 0.14);
+  --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink-main);
+  background-color: var(--bg-grid);
+  /* 모눈종이(실험노트) 패턴 */
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  line-height: 1.65;
+}
+
+/* 형광펜 밑줄 */
+.highlight {
+  background: linear-gradient(180deg, transparent 55%, var(--highlight) 55%);
+  padding: 0 2px;
+}
+
+footer {
+  text-align: center;
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+}

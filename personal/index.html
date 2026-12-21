@@ -16,365 +16,7 @@
   <title>최소연 | Personal Playground & Vlog</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-grid: #f4f1ea;
-      --grid-line: rgba(200, 90, 50, 0.08);
-      --paper-bg: #fffdf9;
-      --paper-sub: #faf5ec;
-      --ink-main: #1e242b;
-      --ink-muted: #555e68;
-      --border-ink: #2c353d;
-      --accent-warm: #c85a32;     /* 크리에이터/취미 포인트 컬러 */
-      --accent-mustard: #d99b26;  /* 보조 포인트 */
-      --highlight: #fbe09c;
-      --tape-color: rgba(235, 226, 203, 0.8);
-      --shadow-paper: 3px 4px 0px rgba(44, 53, 61, 0.14);
-      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--font-sans);
-      color: var(--ink-main);
-      background-color: var(--bg-grid);
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 24px 24px;
-      line-height: 1.65;
-      padding: 24px 16px 64px;
-    }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
-
-    /* 상단 헤더 & 탭 */
-    header { margin-bottom: 28px; }
-
-    .notebook-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      margin-bottom: 10px;
-      padding: 0 4px;
-    }
-
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      border-bottom: 2px solid var(--border-ink);
-    }
-
-    .tab-btn {
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      font-weight: 600;
-      padding: 10px 18px;
-      background: #ebe3d5;
-      color: var(--ink-muted);
-      border: 1.5px solid var(--border-ink);
-      border-bottom: none;
-      border-radius: 6px 6px 0 0;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .tab-btn:hover { background: #f5efe4; color: var(--ink-main); }
-
-    .tab-btn.active {
-      background: var(--paper-bg);
-      color: var(--ink-main);
-      transform: translateY(2px);
-      padding-bottom: 12px;
-    }
-
-    .tab-btn.cover-link {
-      margin-left: auto;
-      background: transparent;
-      border-style: dashed;
-      font-size: 0.86rem;
-    }
-
-    /* 종이 카드 */
-    .paper-card {
-      background: var(--paper-bg);
-      border: 1.5px solid var(--border-ink);
-      border-radius: 4px;
-      padding: 28px;
-      box-shadow: var(--shadow-paper);
-      position: relative;
-      margin-bottom: 24px;
-    }
-
-    .tape::before {
-      content: "";
-      position: absolute;
-      top: -11px;
-      left: 50%;
-      transform: translateX(-50%) rotate(1.2deg);
-      width: 110px;
-      height: 22px;
-      background: var(--tape-color);
-      border-left: 1px dashed rgba(0,0,0,0.12);
-      border-right: 1px dashed rgba(0,0,0,0.12);
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1.5px dashed #d3c9b8;
-      padding-bottom: 8px;
-      margin-bottom: 18px;
-    }
-
-    .section-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-badge {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 2px 8px;
-      background: var(--paper-sub);
-      border: 1px solid var(--border-ink);
-      border-radius: 3px;
-    }
-
-    /* 히어로 섹션 */
-    .hero-role {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--accent-warm);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .hero-title {
-      font-size: 1.6rem;
-      font-weight: 800;
-      line-height: 1.35;
-      margin-bottom: 12px;
-      letter-spacing: -0.02em;
-    }
-
-    .highlight {
-      background: linear-gradient(180deg, transparent 55%, var(--highlight) 55%);
-      padding: 0 2px;
-    }
-
-    .hero-desc {
-      color: var(--ink-muted);
-      font-size: 0.96rem;
-      margin-bottom: 18px;
-      max-width: 720px;
-    }
-
-    .btn {
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 8px 15px;
-      border-radius: 4px;
-      border: 1.5px solid var(--border-ink);
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-    }
-
-    .btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 2px 2px 0px var(--border-ink);
-    }
-
-    .btn-warm { background: var(--accent-warm); color: #ffffff; }
-    .btn-outline { background: var(--paper-bg); color: var(--ink-main); }
-
-    /* 프로젝트 카드 그리드 */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .project-card {
-      background: var(--paper-bg);
-      border: 1.5px solid var(--border-ink);
-      border-radius: 4px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      box-shadow: 2px 3px 0px rgba(44, 53, 61, 0.1);
-    }
-
-    .project-thumb {
-      height: 110px;
-      background-color: #fdf3ea;
-      background-image: radial-gradient(#e0bfa8 1px, transparent 1px);
-      background-size: 12px 12px;
-      border-bottom: 1.5px solid var(--border-ink);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 12px;
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--accent-warm);
-      font-weight: 600;
-    }
-
-    .project-body {
-      padding: 18px;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .project-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
-    .project-desc { font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 12px; }
-
-    .why-box {
-      background: #fdf8e7;
-      border-left: 3px solid var(--accent-mustard);
-      padding: 8px 10px;
-      font-size: 0.82rem;
-      color: #4a3f28;
-      margin-bottom: 16px;
-      margin-top: auto;
-    }
-
-    .why-box strong {
-      display: block;
-      font-size: 0.75rem;
-      font-family: var(--font-mono);
-      color: #9c6b14;
-      margin-bottom: 2px;
-    }
-
-    .project-actions { display: flex; gap: 8px; }
-    .project-actions .btn { flex: 1; justify-content: center; padding: 7px 10px; font-size: 0.83rem; }
-
-    /* 블로그 리스트 */
-    .blog-list { display: flex; flex-direction: column; gap: 12px; }
-
-    .blog-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 16px;
-      background: var(--paper-sub);
-      border: 1px solid #d6cbb9;
-      border-left: 4px solid var(--accent-warm);
-      border-radius: 3px;
-      text-decoration: none;
-      color: inherit;
-      transition: background 0.15s ease;
-    }
-
-    .blog-item:hover { background: #f3eadc; }
-    .blog-title { font-weight: 700; font-size: 0.98rem; margin-bottom: 3px; }
-    .blog-meta { font-size: 0.83rem; color: var(--ink-muted); }
-    .blog-tag {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent-warm);
-      font-weight: 700;
-      margin-right: 6px;
-    }
-
-    /* 브이로그 카드 */
-    .vlog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-    }
-
-    .vlog-card {
-      border: 1.5px solid var(--border-ink);
-      border-radius: 4px;
-      background: var(--paper-sub);
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-
-    .vlog-thumb {
-      aspect-ratio: 16 / 9;
-      background: #2c353d;
-      color: #fffdf9;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      position: relative;
-    }
-
-    .play-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--accent-warm);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      margin-bottom: 8px;
-      border: 1.5px solid #fff;
-    }
-
-    .vlog-info { padding: 14px; }
-    .vlog-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
-    .vlog-date { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); }
-
-    /* 탭 뷰 전환 */
-    .view-section { display: none; }
-    .view-section.active { display: block; animation: fadeIn 0.2s ease; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    footer {
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      margin-top: 36px;
-    }
-
-    @media (max-width: 640px) {
-      .tab-btn.cover-link { margin-left: 0; }
-      .hero-title { font-size: 1.35rem; }
-    }
-  </style>
+  <script type="module" src="/src/personal.js"></script>
 </head>
 <body>
 
@@ -385,10 +27,10 @@
       <span>[최소연 · Maker & Vlogger]</span>
     </div>
     <nav class="nav-tabs" aria-label="개인 메뉴">
-      <button class="tab-btn active" onclick="switchTab('all', this)">All-in-One</button>
-      <button class="tab-btn" onclick="switchTab('games', this)">Games & Tests</button>
-      <button class="tab-btn" onclick="switchTab('blog', this)">Maker Blog</button>
-      <button class="tab-btn" onclick="switchTab('vlog', this)">Vlog</button>
+      <button class="tab-btn active" data-tab="all">All-in-One</button>
+      <button class="tab-btn" data-tab="games">Games & Tests</button>
+      <button class="tab-btn" data-tab="blog">Maker Blog</button>
+      <button class="tab-btn" data-tab="vlog">Vlog</button>
       <a href="../" class="tab-btn cover-link">← 표지로</a>
     </nav>
   </header>
@@ -407,9 +49,9 @@
         일상에서 떠오른 아이디어를 Claude와 함께 웹 테스트·시뮬레이션으로 구현하고, 
         만드는 과정의 시행착오를 글과 유튜브 브이로그로 기록합니다.
       </p>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <div class="action-row">
         <a href="https://youtube.com/@yo.u._so?si=C7PP9af0A6tA58II" target="_blank" rel="noopener" class="btn btn-warm">유튜브 채널 놀러가기 ↗</a>
-        <button class="btn btn-outline" onclick="switchTab('games', document.querySelectorAll('.tab-btn')[1])">만든 게임 해보기</button>
+        <button class="btn btn-outline" data-tab="games">만든 게임 해보기</button>
       </div>
     </section>
 
@@ -486,20 +128,20 @@
         <h2 class="section-title">✍️ Maker Blog & Dev Logs</h2>
         <span class="section-badge">Notes & Essays</span>
       </div>
-      <div class="blog-list">
-        <a href="#post-1" class="blog-item" onclick="alert('블로그 글 상세 페이지 또는 Quartz 블로그 카테고리로 연결됩니다.')">
+      <div class="entry-list">
+        <a href="#post-1" class="entry-item" data-placeholder="블로그 글 상세 페이지 또는 Quartz 블로그 카테고리로 연결됩니다.">
           <div>
-            <div class="blog-title"><span class="blog-tag">[제작기]</span>화학과 비전공자가 Claude로 시뮬레이션 웹페이지 3개 만든 과정</div>
-            <div class="blog-meta">프롬프트 시행착오부터 '공책 위 종이 카드' UI 디자인을 잡기까지</div>
+            <div class="entry-title"><span class="entry-tag">[제작기]</span>화학과 비전공자가 Claude로 시뮬레이션 웹페이지 3개 만든 과정</div>
+            <div class="entry-meta">프롬프트 시행착오부터 '공책 위 종이 카드' UI 디자인을 잡기까지</div>
           </div>
-          <span style="font-family: var(--font-mono); font-size: 0.85rem;">→</span>
+          <span class="entry-arrow">→</span>
         </a>
-        <a href="#post-2" class="blog-item" onclick="alert('블로그 글 상세 페이지로 연결됩니다.')">
+        <a href="#post-2" class="entry-item" data-placeholder="블로그 글 상세 페이지로 연결됩니다.">
           <div>
-            <div class="blog-title"><span class="blog-tag">[회고]</span>옵시디언으로 전공 공부와 개인 일상을 분리해 기록하는 법</div>
-            <div class="blog-meta">Peak of Mountain 볼트와 개인 기록 볼트를 나눈 이유</div>
+            <div class="entry-title"><span class="entry-tag">[회고]</span>옵시디언으로 전공 공부와 개인 일상을 분리해 기록하는 법</div>
+            <div class="entry-meta">Peak of Mountain 볼트와 개인 기록 볼트를 나눈 이유</div>
           </div>
-          <span style="font-family: var(--font-mono); font-size: 0.85rem;">→</span>
+          <span class="entry-arrow">→</span>
         </a>
       </div>
     </section>
@@ -508,7 +150,7 @@
     <section class="paper-card">
       <div class="section-header">
         <h2 class="section-title">🎬 Recent Vlogs</h2>
-        <a href="https://youtube.com" target="_blank" rel="noopener" style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent-warm); text-decoration: none;">YouTube 채널 전체보기 ↗</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener" class="channel-link">YouTube 채널 전체보기 ↗</a>
       </div>
       <div class="vlog-grid">
         <a href="https://youtube.com" target="_blank" rel="noopener" class="vlog-card">
@@ -544,7 +186,7 @@
         <h2 class="section-title">🎮 Games & Interactive Tests</h2>
         <span class="section-badge">All Projects</span>
       </div>
-      <p style="font-size: 0.92rem; color: var(--ink-muted); margin-bottom: 18px;">
+      <p class="section-lead">
         클릭하면 바로 실행되는 웹 프로젝트들입니다. 앞으로 만드는 미니 게임과 테스트가 이곳에 계속 추가됩니다.
       </p>
       <div class="project-grid">
@@ -635,18 +277,18 @@
         <h2 class="section-title">✍️ Maker Blog Archive</h2>
         <span class="section-badge">Stories</span>
       </div>
-      <div class="blog-list">
-        <a href="#post-1" class="blog-item">
+      <div class="entry-list">
+        <a href="#post-1" class="entry-item">
           <div>
-            <div class="blog-title"><span class="blog-tag">[제작기]</span>화학과 비전공자가 Claude로 시뮬레이션 웹페이지 3개 만든 과정</div>
-            <div class="blog-meta">기획부터 배포까지 비전공자의 웹 제작기</div>
+            <div class="entry-title"><span class="entry-tag">[제작기]</span>화학과 비전공자가 Claude로 시뮬레이션 웹페이지 3개 만든 과정</div>
+            <div class="entry-meta">기획부터 배포까지 비전공자의 웹 제작기</div>
           </div>
           <span>→</span>
         </a>
-        <a href="#post-2" class="blog-item">
+        <a href="#post-2" class="entry-item">
           <div>
-            <div class="blog-title"><span class="blog-tag">[회고]</span>옵시디언으로 전공 공부와 개인 일상을 분리해 기록하는 법</div>
-            <div class="blog-meta">노트 시스템 설계 과정</div>
+            <div class="entry-title"><span class="entry-tag">[회고]</span>옵시디언으로 전공 공부와 개인 일상을 분리해 기록하는 법</div>
+            <div class="entry-meta">노트 시스템 설계 과정</div>
           </div>
           <span>→</span>
         </a>
@@ -658,9 +300,9 @@
     <div class="paper-card">
       <div class="section-header">
         <h2 class="section-title">🎬 YouTube Vlog</h2>
-        <a href="https://youtube.com" target="_blank" rel="noopener" class="btn btn-warm" style="padding: 4px 12px; font-size: 0.8rem;">채널 구독하기 ↗</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener" class="btn btn-warm btn-sm">채널 구독하기 ↗</a>
       </div>
-      <p style="font-size: 0.92rem; color: var(--ink-muted); margin-bottom: 18px;">
+      <p class="section-lead">
         실제 유튜브 영상 임베드(`iframe`)나 썸네일 카드를 배치할 수 있는 공간입니다.
       </p>
       <div class="vlog-grid">
@@ -683,18 +325,6 @@
   </footer>
 </div>
 
-<script>
-  function switchTab(viewName, btnElement) {
-    document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-
-    document.getElementById('view-' + viewName).classList.add('active');
-    if (btnElement && btnElement.classList.contains('tab-btn')) {
-      btnElement.classList.add('active');
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-</script>
 
 </body>
 </html>
