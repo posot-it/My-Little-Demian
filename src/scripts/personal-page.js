@@ -1,9 +1,9 @@
 /**
- * 개인 작업실 공책 전용 동작
+ * 개인 취미 공책 전용 동작
  *  - data-random-game      : 🎲 Games 탭으로 가서 카드 하나를 룰렛처럼 골라 줌
  *  - data-filter-jump="분류" : (data-tab="games" 과 함께) Games 탭을 그 분류로 걸러서 열기
- *  - data-count / data-series-count : 카드 수를 세어 숫자를 자동으로 채움
- *  - data-youtube="영상ID"  : 브이로그 카드에 실제 유튜브 썸네일과 영상 링크를 붙임
+ *  - data-count / data-series-count : 게임 카드 수를 세어 숫자를 자동으로 채움
+ *  - .yt-player[data-yt-playlist] : 누르면 채널 최신 영상 플레이어를 불러옴
  */
 import { openTab, showToast } from './notebook.js';
 
@@ -14,9 +14,6 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 숫자 자동 채우기: 카드를 추가하면 숫자도 같이 바뀝니다 */
 const countIn = (cat) => gameCards.filter((c) => c.dataset.cat.split(' ').includes(cat)).length;
 document.querySelectorAll('[data-count="games"]').forEach((el) => (el.textContent = gameCards.length));
-document.querySelectorAll('[data-count="series"]').forEach((el) => {
-  el.textContent = document.querySelectorAll('.series-spine').length;
-});
 document.querySelectorAll('[data-series-count]').forEach((el) => {
   el.textContent = `${countIn(el.dataset.seriesCount)}편`;
 });
@@ -74,18 +71,15 @@ function rollDice() {
   tick();
 }
 
-/* 브이로그 카드: data-youtube="영상ID" 가 있으면 실제 썸네일과 링크로 바꿈 */
-document.querySelectorAll('.vlog-card[data-youtube]').forEach((card) => {
-  const id = card.dataset.youtube.trim();
-  if (!/^[\w-]{11}$/.test(id)) return;
-  card.href = `https://www.youtube.com/watch?v=${id}`;
-  const thumb = card.querySelector('.vlog-thumb');
-  if (!thumb) return;
-  const img = document.createElement('img');
-  img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-  img.alt = '';
-  img.loading = 'lazy';
-  img.className = 'vlog-img';
-  thumb.classList.add('has-video');
-  thumb.prepend(img);
+/* 유튜브 최신 영상: 누를 때만 플레이어를 불러와 첫 화면을 가볍게 유지 */
+document.querySelectorAll('.yt-player[data-yt-playlist]').forEach((box) => {
+  const facade = box.querySelector('.yt-facade');
+  facade?.addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(box.dataset.ytPlaylist)}&autoplay=1`;
+    iframe.title = '유소 youso 유튜브 최신 영상';
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    iframe.allowFullscreen = true;
+    box.replaceChildren(iframe);
+  });
 });

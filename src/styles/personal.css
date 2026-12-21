@@ -1,4 +1,4 @@
-/* 개인 작업실 공책 전용 */
+/* 개인 취미 공책 전용 */
 :root {
   --grid-line: rgba(200, 90, 50, 0.08);
   --paper-sub: #faf5ec;
@@ -45,60 +45,6 @@
   text-decoration: none;
 }
 
-/* 브이로그 카드 */
-.vlog-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 18px;
-}
-
-.vlog-card {
-  border: 1.5px solid var(--border-ink);
-  border-radius: 4px;
-  background: var(--paper-sub);
-  overflow: hidden;
-  text-decoration: none;
-  color: inherit;
-  display: block;
-}
-
-.vlog-thumb {
-  aspect-ratio: 16 / 9;
-  background: #2c353d;
-  color: #fffdf9;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  position: relative;
-}
-
-.play-circle {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  margin-bottom: 8px;
-  border: 1.5px solid #fff;
-}
-
-.vlog-info { padding: 14px; }
-.vlog-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
-.vlog-date { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); }
-
-
-
-/* 대표 게임 4개는 2×2 로 */
-.featured-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-.featured-grid .project-thumb { height: 180px; }
-
 /* 설명 아래 바로 버튼이 오는 카드는 버튼을 바닥에 붙이기 */
 .project-desc + .project-actions { margin-top: auto; }
 
@@ -113,19 +59,6 @@
   border-radius: 3px;
 }
 .tag.primary { background: #fcefe6; border-color: var(--accent); color: var(--accent); font-weight: 600; }
-
-/* 히어로 숫자 */
-.maker-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 28px;
-  margin-top: 22px;
-  padding-top: 16px;
-  border-top: 1.5px dashed var(--dash-line);
-}
-.maker-stats div { display: flex; align-items: baseline; gap: 8px; }
-.maker-stats dt { font-size: 0.82rem; color: var(--ink-muted); }
-.maker-stats dd { font-family: var(--font-mono); font-weight: 700; font-size: 1.15rem; color: var(--accent); }
 
 /* 카드 한 줄 정보 */
 .project-meta {
@@ -210,58 +143,14 @@
   border-radius: 999px;
 }
 
-/* 만드는 방식 */
-.make-steps {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 14px;
-}
-.make-step {
-  background: #fff8df;
-  border: 1px solid #e6d3a3;
-  padding: 14px 14px 16px;
-  box-shadow: 2px 3px 0 rgba(44, 53, 61, 0.1);
-  transform: rotate(var(--tilt, -0.6deg));
-}
-.make-step:nth-child(even) { --tilt: 0.7deg; background: #fdeee4; border-color: #ecc9b0; }
-.make-step.reveal.is-visible { transform: rotate(var(--tilt, -0.6deg)); }
-.make-num { font-family: var(--font-mono); font-weight: 700; color: var(--accent); font-size: 0.85rem; }
-.make-step strong { display: block; margin: 2px 0 4px; }
-.make-step p { font-size: 0.84rem; color: var(--ink-muted); }
-
-/* 글 상태 배지 */
-.entry-status {
-  flex: 0 0 auto;
-  margin-left: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  padding: 1px 8px;
-  border: 1px dashed var(--why-border);
-  border-radius: 999px;
-  color: #9c6b14;
-  background: #fdf8e7;
-}
-
-/* 브이로그 카드 */
-.vlog-card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
-.vlog-card:hover { transform: translate(-2px, -2px); box-shadow: 4px 5px 0 rgba(44, 53, 61, 0.18); }
-.vlog-card:hover .play-circle { transform: scale(1.12); }
-.play-circle { transition: transform 0.18s ease; position: relative; z-index: 1; }
-.vlog-thumb > span { position: relative; z-index: 1; }
-.vlog-thumb.has-video > span { display: none; }
-.vlog-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.reveal.is-visible.vlog-card { transition: opacity 0.4s ease var(--reveal-delay, 0ms), transform 0.18s ease, box-shadow 0.18s ease; }
-
 @media (max-width: 640px) {
   .tab-btn.cover-link { margin-left: 0; }
   .hero-title { font-size: 1.35rem; }
   .section-header { flex-wrap: wrap; gap: 6px; }
-  .entry-item { align-items: flex-start; }
   .series-spine { min-height: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .poster-clock, .project-card.is-picked { animation: none; }
-  .series-spine, .vlog-card, .play-circle { transition: none; }
+  .series-spine { transition: none; }
 }
