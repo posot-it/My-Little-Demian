@@ -26,11 +26,11 @@
       <span>PLAYGROUND NOTEBOOK // VOL. 02</span>
       <span>[최소연 · Maker & Vlogger]</span>
     </div>
-    <nav class="nav-tabs" aria-label="개인 메뉴">
-      <button class="tab-btn active" data-tab="all">All-in-One</button>
-      <button class="tab-btn" data-tab="games">Games & Tests</button>
-      <button class="tab-btn" data-tab="blog">Maker Blog</button>
-      <button class="tab-btn" data-tab="vlog">Vlog</button>
+    <nav class="nav-tabs" aria-label="개인 메뉴" role="tablist">
+      <button class="tab-btn active" data-tab="all" role="tab" aria-selected="true">All-in-One</button>
+      <button class="tab-btn" data-tab="games" role="tab" aria-selected="false">Games & Tests</button>
+      <button class="tab-btn" data-tab="blog" role="tab" aria-selected="false">Maker Blog</button>
+      <button class="tab-btn" data-tab="vlog" role="tab" aria-selected="false">Vlog</button>
       <a href="../" class="tab-btn cover-link">← 표지로</a>
     </nav>
   </header>
@@ -46,57 +46,64 @@
         <span class="highlight">웹 게임과 일상 영상을 직접 만드는</span> 작업실입니다.
       </h1>
       <p class="hero-desc">
-        일상에서 떠오른 아이디어를 Claude와 함께 웹 테스트·시뮬레이션으로 구현하고, 
+        일상에서 떠오른 아이디어를 Claude와 함께 웹 테스트·시뮬레이션으로 구현하고,
         만드는 과정의 시행착오를 글과 유튜브 브이로그로 기록합니다.
       </p>
-      <div class="action-row">
-        <a href="https://youtube.com/@yo.u._so?si=C7PP9af0A6tA58II" target="_blank" rel="noopener" class="btn btn-warm">유튜브 채널 놀러가기 ↗</a>
-        <button class="btn btn-outline" data-tab="games">만든 게임 해보기</button>
+      <div class="tag-group">
+        <span class="tag primary">#웹게임</span>
+        <span class="tag primary">#성향테스트</span>
+        <span class="tag primary">#Claude와_함께</span>
+        <span class="tag">#카코토피아</span>
+        <span class="tag">#학부연구생_시리즈</span>
+        <span class="tag">#브이로그</span>
       </div>
+      <div class="action-row">
+        <a href="https://www.youtube.com/@yo.u._so" target="_blank" rel="noopener" class="btn btn-warm">유튜브 채널 놀러가기 ↗</a>
+        <button class="btn btn-outline" data-tab="games">만든 게임 전부 보기</button>
+        <button class="btn btn-outline btn-dice" data-random-game>🎲 아무거나 해보기</button>
+      </div>
+      <dl class="maker-stats">
+        <div><dt>만든 게임·도구</dt><dd data-count="games">7</dd></div>
+        <div><dt>시리즈</dt><dd data-count="series">4</dd></div>
+        <div><dt>함께 만든 파트너</dt><dd>Claude</dd></div>
+      </dl>
     </section>
 
-    <!-- 놀이용 웹 / 테스트 -->
+    <!-- 대표 게임 -->
     <section class="paper-card">
       <div class="section-header">
         <h2 class="section-title">🎮 Web Games & Interactive Tests</h2>
-        <span class="section-badge">Playable</span>
+        <button class="btn btn-outline btn-sm" data-tab="games">전체 보기 →</button>
       </div>
-      <div class="project-grid">
+      <div class="project-grid featured-grid">
         <article class="project-card">
-          <div class="project-thumb">[GAME // 01]<br />Undergrad Lab<br />연구실 생존 테스트</div>
+          <div class="project-thumb has-shot">
+            <img src="../src/assets/thumbs/typetest.jpg" alt="학부연구생 성향 테스트 첫 화면" loading="lazy" width="640" height="400" />
+            <span class="thumb-label">[LAB GAME]</span>
+          </div>
           <div class="project-body">
-            <h3 class="project-title">학부연구생 테스트/시뮬</h3>
-            <p class="project-desc">랩 미팅, 시약 관리, 교수님 질문 등 연구실 상황을 선택지로 풀어내는 웹 테스트</p>
+            <h3 class="project-title">학부연구생 성향 테스트</h3>
+            <p class="project-meta">⏱ 약 3분 · 질문 7개 · 6가지 유형</p>
+            <p class="project-desc">하선배가 묻는 연구실 상황 7가지로 알아보는 나의 학부연구생 유형</p>
             <div class="why-box">
               <strong>STORY</strong>
               대학원·연구실 생활이 궁금한 친구들과 같이 웃으면서 해보려고 만들었습니다.
             </div>
             <div class="project-actions">
               <a href="https://posot-it.github.io/UGRA/type-test/" target="_blank" rel="noopener" class="btn btn-warm">플레이하기 ↗</a>
-              <a href="#post-1" class="btn btn-outline">제작기</a>
+              <a href="#" class="btn btn-outline" data-placeholder="학부연구생 시리즈 제작기를 쓰는 중이에요.">제작기</a>
             </div>
           </div>
         </article>
 
         <article class="project-card">
-          <div class="project-thumb">[TOOL // 02]<br />Chemistry Practical<br />실기 순서 시뮬레이터</div>
-          <div class="project-body">
-            <h3 class="project-title">화분기 작업형 & 피펫 시뮬</h3>
-            <p class="project-desc">종이 카드 UI로 실험 순서를 게임처럼 클릭하며 익히는 웹 시뮬레이션 모음</p>
-            <div class="why-box">
-              <strong>STORY</strong>
-              시험 공부하다가 암기가 너무 안 돼서 직접 게임처럼 만들어버린 프로젝트입니다.
-            </div>
-            <div class="project-actions">
-              <a href="https://posot-it.github.io/hwabungi-sim/hwabungi-sim/" target="_blank" rel="noopener" class="btn btn-warm">플레이하기 ↗</a>
-              <a href="#post-2" class="btn btn-outline">제작기</a>
-            </div>
+          <div class="project-thumb has-shot">
+            <img src="../src/assets/thumbs/kakotopia.jpg" alt="카코토피아 게임 모음 첫 화면" loading="lazy" width="640" height="400" />
+            <span class="thumb-label">[STORY GAME]</span>
           </div>
-        </article>
-        <article class="project-card">
-          <div class="project-thumb">[GAME // 03]<br />Kakotopia<br />웹소설 세계관 게임 모음</div>
           <div class="project-body">
             <h3 class="project-title">카코토피아 게임</h3>
+            <p class="project-meta">📖 게임 4종 · 결말 수집</p>
             <p class="project-desc">웹소설 『카코토피아』 세계관의 작은 게임 4종 — 능력자 성향 테스트, 관제실 수습 3주, 유니밋의 하루, 훔의 하루</p>
             <div class="why-box">
               <strong>STORY</strong>
@@ -108,11 +115,36 @@
             </div>
           </div>
         </article>
+
         <article class="project-card">
-          <div class="project-thumb">[GAME // 04]<br />Bungeo-ppang<br />붕어빵 굽기</div>
+          <div class="project-thumb has-shot">
+            <img src="../src/assets/thumbs/hwabungi.jpg" alt="화분기 실기 작업형 시뮬레이션 첫 화면" loading="lazy" width="640" height="400" />
+            <span class="thumb-label">[STUDY TOOL]</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">화분기 작업형 시뮬</h3>
+            <p class="project-meta">🧪 실기 순서 연습 · 즉시 오답 피드백</p>
+            <p class="project-desc">종이 카드 UI로 실험 순서를 게임처럼 클릭하며 익히는 웹 시뮬레이션</p>
+            <div class="why-box">
+              <strong>STORY</strong>
+              시험 공부하다가 암기가 너무 안 돼서 직접 게임처럼 만들어버린 프로젝트입니다.
+            </div>
+            <div class="project-actions">
+              <a href="https://hwabungi-sim-g.vercel.app/" target="_blank" rel="noopener" class="btn btn-warm">플레이하기 ↗</a>
+              <a href="#" class="btn btn-outline" data-placeholder="화분기 시뮬레이터 제작기를 쓰는 중이에요.">제작기</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-thumb has-shot">
+            <img src="../src/assets/thumbs/bungeo.jpg" alt="붕어빵 굽기 게임 시작 화면" loading="lazy" width="640" height="400" />
+            <span class="thumb-label">[MINI GAME]</span>
+          </div>
           <div class="project-body">
             <h3 class="project-title">붕어빵 굽기</h3>
-            <p class="project-desc">타이밍 맞춰 붕어빵을 굽는 가벼운 미니 게임</p>
+            <p class="project-meta">🐟 반죽 → 팥 → 뒤집기 · 타이밍 게임</p>
+            <p class="project-desc">달궈진 무쇠 틀에 반죽과 팥을 넣고, 타이밍 맞춰 뒤집어 황금빛 붕어빵을 굽는 미니 게임</p>
             <div class="project-actions">
               <a href="https://posot-it.github.io/game-trial/Bungeo-ppang.html" target="_blank" rel="noopener" class="btn btn-warm">플레이하기 ↗</a>
               <a href="https://github.com/posot-it/game-trial" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
@@ -122,26 +154,87 @@
       </div>
     </section>
 
+    <!-- 시리즈 책장 -->
+    <section class="paper-card">
+      <div class="section-header">
+        <h2 class="section-title">📚 Series Shelf (시리즈로 보기)</h2>
+        <span class="section-badge">이어서 해보기</span>
+      </div>
+      <p class="section-lead">한 번 만들고 끝내지 않고, 마음에 드는 세계는 시리즈로 이어서 만들고 있어요. 책등을 누르면 그 시리즈만 모아 보여 드려요.</p>
+      <div class="series-shelf">
+        <button class="series-spine" data-tab="games" data-filter-jump="lab" style="--spine: #c85a32">
+          <span class="series-count" data-series-count="lab"></span>
+          <strong>학부연구생 시리즈</strong>
+          <span class="series-sub">성향 테스트 → 16주 생존 → 방탈출</span>
+        </button>
+        <button class="series-spine" data-tab="games" data-filter-jump="story" style="--spine: #3d3a63">
+          <span class="series-count">4편</span>
+          <strong>카코토피아 유니버스</strong>
+          <span class="series-sub">성향 테스트 → 관제실 3주 → 유니밋의 하루 → 훔의 하루</span>
+        </button>
+        <button class="series-spine" data-tab="games" data-filter-jump="study" style="--spine: #216869">
+          <span class="series-count" data-series-count="study"></span>
+          <strong>화분기 실기 도구</strong>
+          <span class="series-sub">작업형 순서 연습 · 피펫·저울 손 연습</span>
+        </button>
+        <button class="series-spine" data-tab="games" data-filter-jump="mini" style="--spine: #d99b26">
+          <span class="series-count" data-series-count="mini"></span>
+          <strong>한입 미니게임</strong>
+          <span class="series-sub">가볍게 3분, 붕어빵 굽기부터</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 만드는 방식 -->
+    <section class="paper-card">
+      <div class="section-header">
+        <h2 class="section-title">🛠️ How I Make (만드는 방식)</h2>
+        <span class="section-badge">Workflow</span>
+      </div>
+      <ol class="make-steps">
+        <li class="make-step reveal-me">
+          <span class="make-num">01</span>
+          <strong>아이디어 메모</strong>
+          <p>"이거 게임으로 하면 재밌겠다" 싶은 순간을 바로 적어 둬요. 시험 공부, 연구실 이야기, 좋아하는 소설이 출발점이에요.</p>
+        </li>
+        <li class="make-step reveal-me">
+          <span class="make-num">02</span>
+          <strong>Claude와 같이 설계</strong>
+          <p>장면·선택지·결말을 대화로 쪼개고, 프롬프트를 고쳐 가며 원하는 동작이 나올 때까지 다듬어요.</p>
+        </li>
+        <li class="make-step reveal-me">
+          <span class="make-num">03</span>
+          <strong>공책 위 종이 카드 UI</strong>
+          <p>손으로 쓴 노트처럼 따뜻한 화면을 목표로 색·여백·버튼 느낌을 잡아요.</p>
+        </li>
+        <li class="make-step reveal-me">
+          <span class="make-num">04</span>
+          <strong>배포하고 친구들에게 공유</strong>
+          <p>GitHub Pages·Vercel에 올려 링크 하나로 바로 해볼 수 있게 하고, 반응을 듣고 다시 고쳐요.</p>
+        </li>
+      </ol>
+    </section>
+
     <!-- 제작기 블로그 -->
     <section class="paper-card">
       <div class="section-header">
         <h2 class="section-title">✍️ Maker Blog & Dev Logs</h2>
-        <span class="section-badge">Notes & Essays</span>
+        <button class="btn btn-outline btn-sm" data-tab="blog">글 목록 →</button>
       </div>
       <div class="entry-list">
-        <a href="#post-1" class="entry-item" data-placeholder="블로그 글 상세 페이지 또는 Quartz 블로그 카테고리로 연결됩니다.">
+        <a href="#" class="entry-item" data-placeholder="제작기 글을 쓰는 중이에요. 완성되면 여기에서 읽을 수 있어요.">
           <div>
             <div class="entry-title"><span class="entry-tag">[제작기]</span>화학과 비전공자가 Claude로 시뮬레이션 웹페이지 3개 만든 과정</div>
             <div class="entry-meta">프롬프트 시행착오부터 '공책 위 종이 카드' UI 디자인을 잡기까지</div>
           </div>
-          <span class="entry-arrow">→</span>
+          <span class="entry-status">쓰는 중</span>
         </a>
-        <a href="#post-2" class="entry-item" data-placeholder="블로그 글 상세 페이지로 연결됩니다.">
+        <a href="#" class="entry-item" data-placeholder="회고 글을 쓰는 중이에요. 완성되면 여기에서 읽을 수 있어요.">
           <div>
             <div class="entry-title"><span class="entry-tag">[회고]</span>옵시디언으로 전공 공부와 개인 일상을 분리해 기록하는 법</div>
-            <div class="entry-meta">Peak of Mountain 볼트와 개인 기록 볼트를 나눈 이유</div>
+            <div class="entry-meta">전공 공부 볼트와 개인 기록 볼트를 나눈 이유</div>
           </div>
-          <span class="entry-arrow">→</span>
+          <span class="entry-status">쓰는 중</span>
         </a>
       </div>
     </section>
@@ -150,10 +243,11 @@
     <section class="paper-card">
       <div class="section-header">
         <h2 class="section-title">🎬 Recent Vlogs</h2>
-        <a href="https://youtube.com" target="_blank" rel="noopener" class="channel-link">YouTube 채널 전체보기 ↗</a>
+        <a href="https://www.youtube.com/@yo.u._so/videos" target="_blank" rel="noopener" class="channel-link">YouTube 채널 전체보기 ↗</a>
       </div>
       <div class="vlog-grid">
-        <a href="https://youtube.com" target="_blank" rel="noopener" class="vlog-card">
+        <!-- 영상 주소가 생기면 data-youtube="영상ID" 를 넣으세요. 썸네일이 자동으로 바뀌고 영상으로 연결돼요. -->
+        <a href="https://www.youtube.com/@yo.u._so/videos" target="_blank" rel="noopener" class="vlog-card">
           <div class="vlog-thumb">
             <div class="play-circle">▶</div>
             <span>[YOUTUBE VLOG EP.01]</span>
@@ -163,7 +257,7 @@
             <div class="vlog-date">2026. 12 · YouTube</div>
           </div>
         </a>
-        <a href="https://youtube.com" target="_blank" rel="noopener" class="vlog-card">
+        <a href="https://www.youtube.com/@yo.u._so/videos" target="_blank" rel="noopener" class="vlog-card">
           <div class="vlog-thumb">
             <div class="play-circle">▶</div>
             <span>[YOUTUBE VLOG EP.02]</span>
@@ -178,91 +272,130 @@
   </main>
 
   <!-- =========================================================
-       TAB 2~4: 개별 필터 탭 (상단 탭 클릭 시 해당 섹션만 집중 표시)
+       TAB 2: GAMES & TESTS (전체 프로젝트 + 분류 필터)
        ========================================================= -->
   <section id="view-games" class="view-section">
     <div class="paper-card">
       <div class="section-header">
         <h2 class="section-title">🎮 Games & Interactive Tests</h2>
-        <span class="section-badge">All Projects</span>
+        <button class="btn btn-outline btn-sm btn-dice" data-random-game>🎲 아무거나</button>
       </div>
       <p class="section-lead">
         클릭하면 바로 실행되는 웹 프로젝트들입니다. 앞으로 만드는 미니 게임과 테스트가 이곳에 계속 추가됩니다.
       </p>
-      <div class="project-grid">
-        <article class="project-card">
-          <div class="project-thumb">[GAME // 01]<br />Undergrad Type Test</div>
+
+      <div class="filter-bar" role="group" aria-label="게임 분류">
+        <button class="filter-chip active" data-filter="all" aria-pressed="true">전체 <span class="filter-count"></span></button>
+        <button class="filter-chip" data-filter="lab" aria-pressed="false">연구실 생활 <span class="filter-count"></span></button>
+        <button class="filter-chip" data-filter="story" aria-pressed="false">이야기 게임 <span class="filter-count"></span></button>
+        <button class="filter-chip" data-filter="study" aria-pressed="false">공부 도구 <span class="filter-count"></span></button>
+        <button class="filter-chip" data-filter="mini" aria-pressed="false">미니게임 <span class="filter-count"></span></button>
+      </div>
+
+      <div class="project-grid" data-filter-target>
+        <article class="project-card" data-cat="lab">
+          <div class="project-thumb has-shot">
+            <img src="../src/assets/thumbs/typetest.jpg" alt="학부연구생 성향 테스트 첫 화면" loading="lazy" width="640" height="400" />
+            <span class="thumb-label">[GAME // 01]</span>
+          </div>
           <div class="project-body">
             <h3 class="project-title">학부연구생 성향 테스트</h3>
+            <p class="project-meta">⏱ 약 3분 · 질문 7개 · 6가지 유형</p>
             <p class="project-desc">하선배가 묻는 연구실 상황 7가지로 알아보는 나의 학부연구생 유형</p>
             <div class="project-actions">
-              <a href="https://posot-it.github.io/UGRA/type-test/" target="_blank" rel="noopener" class="btn btn-warm">플레이하기 ↗</a>
+              <a href="https://posot-it.github.io/UGRA/type-test/" target="_blank" rel="noopener" class="btn btn-warm" data-play>플레이하기 ↗</a>
               <a href="https://github.com/posot-it/UGRA" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
             </div>
           </div>
         </article>
-        <article class="project-card">
-          <div class="project-thumb">[GAME // 02]<br />16-Week Lab Diary</div>
+        <article class="project-card" data-cat="lab">
+          <div class="project-thumb has-shot">
+            <img src="../src/assets/thumbs/ugra.jpg" alt="학부연구생 생존 시뮬레이터 첫 화면" loading="lazy" width="640" height="400" />
+            <span class="thumb-label">[GAME // 02]</span>
+          </div>
           <div class="project-body">
             <h3 class="project-title">학부연구생 생존 시뮬레이터</h3>
+            <p class="project-meta">📅 16주 · 48턴 · 연구자 DNA 리포트</p>
             <p class="project-desc">랩미팅·학회 발표·심야 실험까지 16주 48턴 랩실 일과, 마지막엔 연구자 DNA 리포트</p>
             <div class="project-actions">
-              <a href="https://posot-it.github.io/UGRA/lab-16week/" target="_blank" rel="noopener" class="btn btn-warm">플레이하기 ↗</a>
+              <a href="https://posot-it.github.io/UGRA/lab-16week/" target="_blank" rel="noopener" class="btn btn-warm" data-play>플레이하기 ↗</a>
               <a href="https://github.com/posot-it/UGRA" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
             </div>
           </div>
         </article>
-        <article class="project-card">
-          <div class="project-thumb">[GAME // 03]<br />Lab Escape</div>
+        <article class="project-card" data-cat="lab">
+          <div class="project-thumb poster-thumb" aria-hidden="true">
+            <span class="poster-kicker">BIO-LAB THRILLER ESCAPE</span>
+            <span class="poster-title">금요일 밤 11시의 비밀</span>
+            <span class="poster-clock">23:00</span>
+            <span class="thumb-label">[GAME // 03]</span>
+          </div>
           <div class="project-body">
             <h3 class="project-title">학부연구생 방탈출</h3>
-            <p class="project-desc">금요일 밤 11시, 연구실에서 탈출하는 방탈출 게임</p>
+            <p class="project-meta">🔦 UV 손전등 · 카운트다운 · 엔딩 4개</p>
+            <p class="project-desc">금요일 밤 11시, 출입카드를 두고 온 랩실에서 사라진 데이터의 진실을 찾아 탈출하는 방탈출 게임</p>
             <div class="project-actions">
-              <a href="https://posot-it.github.io/UGRA/lab-escape/" target="_blank" rel="noopener" class="btn btn-warm">플레이하기 ↗</a>
+              <a href="https://posot-it.github.io/UGRA/lab-escape/" target="_blank" rel="noopener" class="btn btn-warm" data-play>플레이하기 ↗</a>
               <a href="https://github.com/posot-it/UGRA" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
             </div>
           </div>
         </article>
-        <article class="project-card">
-          <div class="project-thumb">[GAME // 04]<br />Kakotopia Games</div>
+        <article class="project-card" data-cat="story">
+          <div class="project-thumb has-shot">
+            <img src="../src/assets/thumbs/kakotopia.jpg" alt="카코토피아 게임 모음 첫 화면" loading="lazy" width="640" height="400" />
+            <span class="thumb-label">[GAME // 04]</span>
+          </div>
           <div class="project-body">
             <h3 class="project-title">카코토피아 게임</h3>
+            <p class="project-meta">📖 게임 4종 · 결말 수집</p>
             <p class="project-desc">웹소설 『카코토피아』 세계관 게임 4종 (성향 테스트·관제실 3주·유니밋의 하루·훔의 하루)</p>
             <div class="project-actions">
-              <a href="https://posot-it.github.io/kakotopia-games/" target="_blank" rel="noopener" class="btn btn-warm">플레이하기 ↗</a>
+              <a href="https://posot-it.github.io/kakotopia-games/" target="_blank" rel="noopener" class="btn btn-warm" data-play>플레이하기 ↗</a>
               <a href="https://github.com/posot-it/kakotopia-games" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
             </div>
           </div>
         </article>
-        <article class="project-card">
-          <div class="project-thumb">[GAME // 05]<br />Bungeo-ppang</div>
+        <article class="project-card" data-cat="mini">
+          <div class="project-thumb has-shot">
+            <img src="../src/assets/thumbs/bungeo.jpg" alt="붕어빵 굽기 게임 시작 화면" loading="lazy" width="640" height="400" />
+            <span class="thumb-label">[GAME // 05]</span>
+          </div>
           <div class="project-body">
             <h3 class="project-title">붕어빵 굽기</h3>
-            <p class="project-desc">타이밍 맞춰 붕어빵을 굽는 미니 게임</p>
+            <p class="project-meta">🐟 반죽 → 팥 → 뒤집기 · 타이밍 게임</p>
+            <p class="project-desc">타이밍 맞춰 뒤집어 황금빛 붕어빵을 굽는 미니 게임</p>
             <div class="project-actions">
-              <a href="https://posot-it.github.io/game-trial/Bungeo-ppang.html" target="_blank" rel="noopener" class="btn btn-warm">플레이하기 ↗</a>
+              <a href="https://posot-it.github.io/game-trial/Bungeo-ppang.html" target="_blank" rel="noopener" class="btn btn-warm" data-play>플레이하기 ↗</a>
               <a href="https://github.com/posot-it/game-trial" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
             </div>
           </div>
         </article>
-        <article class="project-card">
-          <div class="project-thumb">[TOOL // 06]<br />Hwabungi Simulator</div>
+        <article class="project-card" data-cat="study">
+          <div class="project-thumb has-shot">
+            <img src="../src/assets/thumbs/hwabungi.jpg" alt="화분기 실기 작업형 시뮬레이션 첫 화면" loading="lazy" width="640" height="400" />
+            <span class="thumb-label">[TOOL // 06]</span>
+          </div>
           <div class="project-body">
             <h3 class="project-title">화분기 작업형 시뮬</h3>
+            <p class="project-meta">🧪 실기 순서 연습 · 즉시 오답 피드백</p>
             <p class="project-desc">화학분석기사 실기 작업형(인산염 흡광광도법) 프로토콜 연습</p>
             <div class="project-actions">
-              <a href="https://posot-it.github.io/hwabungi-sim/hwabungi-sim/" target="_blank" rel="noopener" class="btn btn-warm">플레이하기 ↗</a>
+              <a href="https://hwabungi-sim-g.vercel.app/" target="_blank" rel="noopener" class="btn btn-warm" data-play>플레이하기 ↗</a>
               <a href="https://github.com/posot-it/hwabungi-sim" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
             </div>
           </div>
         </article>
-        <article class="project-card">
-          <div class="project-thumb">[TOOL // 07]<br />Pipette Trainer</div>
+        <article class="project-card" data-cat="study">
+          <div class="project-thumb has-shot">
+            <img src="../src/assets/thumbs/pipette.jpg" alt="피펫·저울 손 연습 화면" loading="lazy" width="640" height="400" />
+            <span class="thumb-label">[TOOL // 07]</span>
+          </div>
           <div class="project-body">
             <h3 class="project-title">피펫·저울 손 연습</h3>
+            <p class="project-meta">💧 A·S·E 밸브 · 전자저울</p>
             <p class="project-desc">A·S·E 밸브로 표선 맞추기, 전자저울로 목표 질량 맞추기 연습</p>
             <div class="project-actions">
-              <a href="https://posot-it.github.io/hwabungi-sim/pipette/pipette.html" target="_blank" rel="noopener" class="btn btn-warm">플레이하기 ↗</a>
+              <a href="https://hwabungi-pt-sim.vercel.app/pipette.html" target="_blank" rel="noopener" class="btn btn-warm" data-play>플레이하기 ↗</a>
               <a href="https://github.com/posot-it/hwabungi-sim" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
             </div>
           </div>
@@ -271,42 +404,56 @@
     </div>
   </section>
 
+  <!-- =========================================================
+       TAB 3: MAKER BLOG
+       ========================================================= -->
   <section id="view-blog" class="view-section">
     <div class="paper-card">
       <div class="section-header">
         <h2 class="section-title">✍️ Maker Blog Archive</h2>
         <span class="section-badge">Stories</span>
       </div>
+      <p class="section-lead">만들면서 헤맨 길과 알게 된 것들을 글로 정리하고 있어요. 완성된 글부터 하나씩 열립니다.</p>
       <div class="entry-list">
-        <a href="#post-1" class="entry-item">
+        <a href="#" class="entry-item" data-placeholder="제작기 글을 쓰는 중이에요. 완성되면 여기에서 읽을 수 있어요.">
           <div>
             <div class="entry-title"><span class="entry-tag">[제작기]</span>화학과 비전공자가 Claude로 시뮬레이션 웹페이지 3개 만든 과정</div>
             <div class="entry-meta">기획부터 배포까지 비전공자의 웹 제작기</div>
           </div>
-          <span>→</span>
+          <span class="entry-status">쓰는 중</span>
         </a>
-        <a href="#post-2" class="entry-item">
+        <a href="#" class="entry-item" data-placeholder="회고 글을 쓰는 중이에요. 완성되면 여기에서 읽을 수 있어요.">
           <div>
             <div class="entry-title"><span class="entry-tag">[회고]</span>옵시디언으로 전공 공부와 개인 일상을 분리해 기록하는 법</div>
             <div class="entry-meta">노트 시스템 설계 과정</div>
           </div>
-          <span>→</span>
+          <span class="entry-status">쓰는 중</span>
+        </a>
+        <a href="#" class="entry-item" data-placeholder="학부연구생 시리즈 제작기를 쓰는 중이에요.">
+          <div>
+            <div class="entry-title"><span class="entry-tag">[시리즈]</span>성향 테스트에서 방탈출까지, 학부연구생 게임 3편을 이어 만든 이야기</div>
+            <div class="entry-meta">하선배 캐릭터 하나로 세 가지 장르를 만들어 본 기록</div>
+          </div>
+          <span class="entry-status">쓰는 중</span>
         </a>
       </div>
     </div>
   </section>
 
+  <!-- =========================================================
+       TAB 4: VLOG
+       ========================================================= -->
   <section id="view-vlog" class="view-section">
     <div class="paper-card">
       <div class="section-header">
         <h2 class="section-title">🎬 YouTube Vlog</h2>
-        <a href="https://youtube.com" target="_blank" rel="noopener" class="btn btn-warm btn-sm">채널 구독하기 ↗</a>
+        <a href="https://www.youtube.com/@yo.u._so?sub_confirmation=1" target="_blank" rel="noopener" class="btn btn-warm btn-sm">채널 구독하기 ↗</a>
       </div>
       <p class="section-lead">
-        실제 유튜브 영상 임베드(`iframe`)나 썸네일 카드를 배치할 수 있는 공간입니다.
+        전공 공부하고, 코딩하고, 가끔은 딴짓하는 화학과 학부생의 일상을 영상으로 남겨요.
       </p>
       <div class="vlog-grid">
-        <a href="https://youtube.com" target="_blank" rel="noopener" class="vlog-card">
+        <a href="https://www.youtube.com/@yo.u._so/videos" target="_blank" rel="noopener" class="vlog-card">
           <div class="vlog-thumb">
             <div class="play-circle">▶</div>
             <span>[YOUTUBE VLOG EP.01]</span>
@@ -314,6 +461,16 @@
           <div class="vlog-info">
             <div class="vlog-title">화학과 학부생의 전공 공부 & 코딩하는 일상 브이로그</div>
             <div class="vlog-date">2026. 12 · YouTube</div>
+          </div>
+        </a>
+        <a href="https://www.youtube.com/@yo.u._so/videos" target="_blank" rel="noopener" class="vlog-card">
+          <div class="vlog-thumb">
+            <div class="play-circle">▶</div>
+            <span>[YOUTUBE VLOG EP.02]</span>
+          </div>
+          <div class="vlog-info">
+            <div class="vlog-title">시험기간에 공부 안 하고 웹 시뮬레이션 만드는 사람</div>
+            <div class="vlog-date">2026. 11 · YouTube</div>
           </div>
         </a>
       </div>
@@ -324,7 +481,6 @@
     © 2026 최소연 · Personal Playground & Archive.
   </footer>
 </div>
-
 
 </body>
 </html>

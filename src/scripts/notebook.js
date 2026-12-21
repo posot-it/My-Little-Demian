@@ -4,7 +4,7 @@
  *  - data-placeholder="문구" : 아직 연결 안 된 링크. 클릭하면 안내 문구를 토스트로 띄움
  *  - data-copy="텍스트"      : 클릭하면 텍스트를 클립보드에 복사
  */
-function switchTab(viewName, { scroll = true } = {}) {
+export function switchTab(viewName, { scroll = true } = {}) {
   const target = document.getElementById(`view-${viewName}`);
   if (!target) return false;
 
@@ -22,7 +22,7 @@ function switchTab(viewName, { scroll = true } = {}) {
 }
 
 let toastTimer;
-function showToast(message) {
+export function showToast(message) {
   let toast = document.getElementById('notebook-toast');
   if (!toast) {
     toast = document.createElement('div');
@@ -45,16 +45,21 @@ function tabFromHash() {
 
 const defaultTab = document.querySelector('.tab-btn[data-tab].active')?.dataset.tab;
 
+/** 탭을 바꾸고 주소창(#이름)에도 남깁니다. 다른 스크립트에서도 씁니다. */
+export function openTab(name, options) {
+  if (!switchTab(name, options)) return false;
+  const url = name === defaultTab ? location.pathname + location.search : `#${name}`;
+  if (location.hash !== (name === defaultTab ? '' : `#${name}`)) history.pushState(null, '', url);
+  return true;
+}
+
 document.addEventListener('click', (event) => {
   const el = event.target.closest('[data-tab], [data-placeholder], [data-copy]');
   if (!el) return;
 
   if (el.dataset.tab) {
     event.preventDefault();
-    const name = el.dataset.tab;
-    if (switchTab(name)) {
-      history.pushState(null, '', name === defaultTab ? location.pathname + location.search : `#${name}`);
-    }
+    openTab(el.dataset.tab);
   } else if (el.dataset.placeholder) {
     event.preventDefault();
     showToast(`🚧 준비 중 · ${el.dataset.placeholder}`);
