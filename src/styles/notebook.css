@@ -15,6 +15,7 @@
   --why-border: #d9a036;
   --btn-font: 0.9rem;
   --btn-pad: 9px 16px;
+  --chip-border: #b8c2cc;
 }
 
 body { padding: 24px 16px 64px; }
@@ -314,4 +315,111 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .view-section.active { animation: none; }
   .notebook-toast { transition: none; }
+}
+
+/* 한글이 단어 중간에서 끊기지 않게 */
+body { word-break: keep-all; overflow-wrap: break-word; }
+
+/* 아직 연결 안 된 버튼·링크는 점선으로 표시 */
+.btn[data-placeholder] { border-style: dashed; }
+
+@media (max-width: 640px) {
+  .notebook-meta { flex-direction: column; align-items: flex-start; gap: 2px; }
+  /* 탭은 한 줄로 두고 옆으로 밀어서 보기 */
+  .nav-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 0 0 auto; padding: 9px 14px; font-size: 0.9rem; }
+}
+
+/* Lab / Projects 분류 필터 */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.filter-chip {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  background: var(--paper-sub);
+  color: var(--ink-muted);
+  border: 1.5px solid var(--chip-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.filter-chip:hover { color: var(--ink-main); border-color: var(--border-ink); }
+.filter-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.filter-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  opacity: 0.75;
+  margin-left: 2px;
+}
+.project-card[hidden] { display: none; }
+
+/* 카드가 종이처럼 살짝 들리는 효과 */
+.project-card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.project-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 5px 0 rgba(44, 53, 61, 0.18);
+}
+.entry-item .entry-arrow { transition: transform 0.18s ease; }
+.entry-item:hover .entry-arrow { transform: translateX(4px); }
+
+/* 스크롤하면 하나씩 떠오르기 */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease var(--reveal-delay, 0ms), transform 0.4s ease var(--reveal-delay, 0ms);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+.reveal.is-visible.project-card { transition: opacity 0.4s ease var(--reveal-delay, 0ms), transform 0.18s ease, box-shadow 0.18s ease; }
+.reveal.is-visible.project-card:hover { transform: translate(-2px, -2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card, .project-card:hover, .entry-item .entry-arrow { transition: none; transform: none; }
+}
+
+/* 실제 화면 캡처 썸네일 */
+.project-thumb.has-shot {
+  position: relative;
+  height: 150px;
+  padding: 0;
+  display: block;
+  background: var(--thumb-bg);
+  overflow: hidden;
+}
+.project-thumb.has-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.project-card:hover .project-thumb.has-shot img { transform: scale(1.04); }
+.thumb-label {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  background: var(--paper-bg);
+  border: 1px solid var(--border-ink);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
 }

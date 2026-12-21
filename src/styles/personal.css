@@ -18,6 +18,7 @@
   --btn-pad: 8px 15px;
   --entry-border: #d6cbb9;
   --entry-hover: #f3eadc;
+  --chip-border: #d8c3ad;
 }
 
 .tab-btn.cover-link {
@@ -35,6 +36,7 @@
 
 .btn-warm { background: var(--accent); color: #ffffff; }
 .btn-sm { padding: 4px 12px; }
+.project-thumb { height: 150px; }
 
 .channel-link {
   font-family: var(--font-mono);
@@ -91,7 +93,175 @@
 .vlog-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
 .vlog-date { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); }
 
+
+
+/* 대표 게임 4개는 2×2 로 */
+.featured-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.featured-grid .project-thumb { height: 180px; }
+
+/* 설명 아래 바로 버튼이 오는 카드는 버튼을 바닥에 붙이기 */
+.project-desc + .project-actions { margin-top: auto; }
+
+/* 해시태그 */
+.tag-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  background: var(--paper-sub);
+  border: 1px solid var(--chip-border);
+  border-radius: 3px;
+}
+.tag.primary { background: #fcefe6; border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+/* 히어로 숫자 */
+.maker-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1.5px dashed var(--dash-line);
+}
+.maker-stats div { display: flex; align-items: baseline; gap: 8px; }
+.maker-stats dt { font-size: 0.82rem; color: var(--ink-muted); }
+.maker-stats dd { font-family: var(--font-mono); font-weight: 700; font-size: 1.15rem; color: var(--accent); }
+
+/* 카드 한 줄 정보 */
+.project-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #9a5a2c;
+  margin: -2px 0 8px;
+}
+
+/* 방탈출 포스터 썸네일 (캡처 대신) */
+.project-thumb.poster-thumb {
+  position: relative;
+  background: radial-gradient(circle at 70% 30%, rgba(120, 220, 255, 0.35), transparent 45%), #141a24;
+  background-size: auto;
+  color: #e9f6ff;
+  gap: 2px;
+}
+.poster-kicker { font-size: 0.62rem; letter-spacing: 0.12em; color: #8fd3f4; }
+.poster-title { font-family: var(--font-sans); font-weight: 800; font-size: 1.05rem; }
+.poster-clock {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ff6b5b;
+  text-shadow: 0 0 10px rgba(255, 107, 91, 0.6);
+  animation: blink 1.6s steps(2, start) infinite;
+}
+@keyframes blink { to { visibility: hidden; } }
+
+/* 🎲 룰렛 */
+.btn-dice { white-space: nowrap; }
+.project-card.is-rolling { outline: 3px solid var(--accent-mustard); outline-offset: 2px; }
+.project-card.is-picked {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  animation: picked 0.5s ease 2;
+}
+@keyframes picked {
+  50% { transform: translate(-2px, -4px) rotate(-0.6deg); }
+}
+
+/* 시리즈 책장 */
+.series-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 6px solid #a8805c; /* 책장 선반 */
+  border-radius: 0 0 3px 3px;
+}
+.series-spine {
+  font-family: var(--font-sans);
+  text-align: left;
+  color: #fff;
+  background: var(--spine);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 4px 4px 2px 2px;
+  padding: 14px 14px 16px;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  position: relative;
+  box-shadow: inset 6px 0 0 rgba(255, 255, 255, 0.14), 2px 3px 0 rgba(44, 53, 61, 0.15);
+  transition: transform 0.18s ease;
+}
+.series-spine::after {
+  content: "";
+  position: absolute;
+  left: 14px; right: 14px; bottom: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+.series-spine:hover, .series-spine:focus-visible { transform: translateY(-6px); }
+.series-spine strong { font-size: 1rem; }
+.series-sub { font-size: 0.8rem; opacity: 0.88; line-height: 1.45; }
+.series-count {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 1px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+}
+
+/* 만드는 방식 */
+.make-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+.make-step {
+  background: #fff8df;
+  border: 1px solid #e6d3a3;
+  padding: 14px 14px 16px;
+  box-shadow: 2px 3px 0 rgba(44, 53, 61, 0.1);
+  transform: rotate(var(--tilt, -0.6deg));
+}
+.make-step:nth-child(even) { --tilt: 0.7deg; background: #fdeee4; border-color: #ecc9b0; }
+.make-step.reveal.is-visible { transform: rotate(var(--tilt, -0.6deg)); }
+.make-num { font-family: var(--font-mono); font-weight: 700; color: var(--accent); font-size: 0.85rem; }
+.make-step strong { display: block; margin: 2px 0 4px; }
+.make-step p { font-size: 0.84rem; color: var(--ink-muted); }
+
+/* 글 상태 배지 */
+.entry-status {
+  flex: 0 0 auto;
+  margin-left: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 1px 8px;
+  border: 1px dashed var(--why-border);
+  border-radius: 999px;
+  color: #9c6b14;
+  background: #fdf8e7;
+}
+
+/* 브이로그 카드 */
+.vlog-card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.vlog-card:hover { transform: translate(-2px, -2px); box-shadow: 4px 5px 0 rgba(44, 53, 61, 0.18); }
+.vlog-card:hover .play-circle { transform: scale(1.12); }
+.play-circle { transition: transform 0.18s ease; position: relative; z-index: 1; }
+.vlog-thumb > span { position: relative; z-index: 1; }
+.vlog-thumb.has-video > span { display: none; }
+.vlog-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reveal.is-visible.vlog-card { transition: opacity 0.4s ease var(--reveal-delay, 0ms), transform 0.18s ease, box-shadow 0.18s ease; }
+
 @media (max-width: 640px) {
   .tab-btn.cover-link { margin-left: 0; }
   .hero-title { font-size: 1.35rem; }
+  .section-header { flex-wrap: wrap; gap: 6px; }
+  .entry-item { align-items: flex-start; }
+  .series-spine { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-clock, .project-card.is-picked { animation: none; }
+  .series-spine, .vlog-card, .play-circle { transition: none; }
 }
