@@ -1,0 +1,88 @@
+/* 연구·공부 공책 전용 */
+:root {
+  --tape-color: rgba(235, 226, 203, 0.75);
+  --accent: #235789;          /* 연구/학술 포인트 */
+  --accent-teal: #216869;     /* 실험실 도구 포인트 */
+  --tab-active-shadow: 0 -2px 6px rgba(0,0,0,0.04);
+  --entry-border: #cbd2d9;
+  --entry-hover: #f0ece1;
+}
+
+.tab-btn.external {
+  margin-left: auto;
+  background: transparent;
+  border-style: dashed;
+  font-size: 0.88rem;
+}
+
+.hero-role { font-weight: 600; }
+.hero-title { font-size: 1.65rem; margin-bottom: 14px; }
+.hero-desc { font-size: 0.98rem; max-width: 740px; }
+
+.why-box strong { font-size: 0.76rem; }
+.entry-tag { font-weight: 600; }
+
+.notes-lead {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.section-lead { margin-bottom: 20px; }
+
+.tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  background: var(--paper-sub);
+  border: 1px solid #b8c2cc;
+  border-radius: 3px;
+  color: var(--ink-main);
+}
+
+.tag.primary {
+  background: #eaf1f8;
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.btn-primary { background: var(--accent); color: #ffffff; }
+.btn-teal { background: var(--accent-teal); color: #ffffff; }
+.btn-cv { padding: 5px 12px; font-size: 0.82rem; }
+
+/* About 테이블 */
+.cv-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-size: 0.93rem;
+}
+
+.cv-table th, .cv-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #d9e0e6;
+  vertical-align: top;
+}
+
+.cv-table th {
+  width: 140px;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .tab-btn.external { margin-left: 0; }
+  .hero-title { font-size: 1.35rem; }
+  .cv-table th { width: 100px; }
+}

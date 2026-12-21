@@ -1,0 +1,97 @@
+/* 개인 작업실 공책 전용 */
+:root {
+  --grid-line: rgba(200, 90, 50, 0.08);
+  --paper-sub: #faf5ec;
+  --ink-muted: #555e68;
+  --highlight: #fbe09c;
+  --accent: #c85a32;          /* 크리에이터/취미 포인트 컬러 */
+  --accent-mustard: #d99b26;  /* 보조 포인트 */
+  --tab-bg: #ebe3d5;
+  --tab-hover: #f5efe4;
+  --tape-rotate: 1.2deg;
+  --dash-line: #d3c9b8;
+  --thumb-bg: #fdf3ea;
+  --thumb-dot: #e0bfa8;
+  --thumb-weight: 600;
+  --why-border: var(--accent-mustard);
+  --btn-font: 0.88rem;
+  --btn-pad: 8px 15px;
+  --entry-border: #d6cbb9;
+  --entry-hover: #f3eadc;
+}
+
+.tab-btn.cover-link {
+  margin-left: auto;
+  background: transparent;
+  border-style: dashed;
+  font-size: 0.86rem;
+}
+
+.hero-role { font-weight: 700; }
+.hero-title { font-size: 1.6rem; margin-bottom: 12px; }
+.hero-desc { font-size: 0.96rem; max-width: 720px; }
+
+.entry-tag { font-weight: 700; }
+
+.btn-warm { background: var(--accent); color: #ffffff; }
+.btn-sm { padding: 4px 12px; }
+
+.channel-link {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* 브이로그 카드 */
+.vlog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.vlog-card {
+  border: 1.5px solid var(--border-ink);
+  border-radius: 4px;
+  background: var(--paper-sub);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.vlog-thumb {
+  aspect-ratio: 16 / 9;
+  background: #2c353d;
+  color: #fffdf9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  position: relative;
+}
+
+.play-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  margin-bottom: 8px;
+  border: 1.5px solid #fff;
+}
+
+.vlog-info { padding: 14px; }
+.vlog-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+.vlog-date { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); }
+
+@media (max-width: 640px) {
+  .tab-btn.cover-link { margin-left: 0; }
+  .hero-title { font-size: 1.35rem; }
+}
