@@ -31,7 +31,7 @@ if (grid && chips.length) {
   );
 }
 
-const revealTargets = document.querySelectorAll('.project-card, .entry-item');
+const revealTargets = document.querySelectorAll('.project-card, .entry-item, .topic-card');
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const io = new IntersectionObserver(
     (entries) => {
