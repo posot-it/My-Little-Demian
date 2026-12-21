@@ -160,3 +160,35 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 @media (prefers-reduced-motion: reduce) {
   .project-card, .project-card:hover, .entry-item .entry-arrow { transition: none; transform: none; }
 }
+
+/* 실제 화면 캡처 썸네일 */
+.project-thumb.has-shot {
+  position: relative;
+  height: 150px;
+  padding: 0;
+  display: block;
+  background: var(--thumb-bg);
+  overflow: hidden;
+}
+.project-thumb.has-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.project-card:hover .project-thumb.has-shot img { transform: scale(1.04); }
+.thumb-label {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  background: var(--paper-bg);
+  border: 1px solid var(--border-ink);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+}
+.project-thumb { height: 150px; }
