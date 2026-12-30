@@ -78,6 +78,7 @@
 }
 .poster-kicker { font-size: 0.62rem; letter-spacing: 0.12em; color: #8fd3f4; }
 .poster-title { font-family: var(--font-sans); font-weight: 800; font-size: 1.05rem; }
+.poster-icon { font-size: 1.6rem; line-height: 1.2; }
 .poster-clock {
   font-size: 1.5rem;
   font-weight: 700;
