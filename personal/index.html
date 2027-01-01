@@ -252,12 +252,17 @@
         <button class="series-spine" data-tab="games" data-filter-jump="lab" style="--spine: #c85a32">
           <span class="series-count" data-series-count="lab"></span>
           <strong>학부연구생 시리즈</strong>
-          <span class="series-sub">성향 테스트 → 16주 생존 → 방탈출</span>
+          <span class="series-sub">성향 테스트 → 16주 생존 → 랩실에 누구 있나</span>
         </button>
         <button class="series-spine" data-tab="games" data-filter-jump="story" style="--spine: #3d3a63">
-          <span class="series-count">4편</span>
+          <span class="series-count">5편</span>
           <strong>카코토피아 유니버스</strong>
-          <span class="series-sub">성향 테스트 → 관제실 3주 → 유니밋의 하루 → 훔의 하루</span>
+          <span class="series-sub">성향 테스트 → 관제실 3주 → 유니밋의 하루 → 훔의 하루 → 주운 폰</span>
+        </button>
+        <button class="series-spine" data-tab="games" data-filter-jump="horror" style="--spine: #5b1f2a">
+          <span class="series-count" data-series-count="horror"></span>
+          <strong>새벽 공포 시리즈</strong>
+          <span class="series-sub">이불 밖은 금지 · 부재중 23통 · 야간 접수 · 20초 먼저</span>
         </button>
         <button class="series-spine" data-tab="games" data-filter-jump="study" style="--spine: #216869">
           <span class="series-count" data-series-count="study"></span>
@@ -276,6 +281,7 @@
         <button class="filter-chip active" data-filter="all" aria-pressed="true">전체 <span class="filter-count"></span></button>
         <button class="filter-chip" data-filter="lab" aria-pressed="false">연구실 생활 <span class="filter-count"></span></button>
         <button class="filter-chip" data-filter="story" aria-pressed="false">이야기 게임 <span class="filter-count"></span></button>
+        <button class="filter-chip" data-filter="horror" aria-pressed="false">공포 게임 <span class="filter-count"></span></button>
         <button class="filter-chip" data-filter="study" aria-pressed="false">공부 도구 <span class="filter-count"></span></button>
         <button class="filter-chip" data-filter="mini" aria-pressed="false">미니게임 <span class="filter-count"></span></button>
       </div>
@@ -313,15 +319,15 @@
         </article>
         <article class="project-card" data-cat="lab">
           <div class="project-thumb poster-thumb" aria-hidden="true">
-            <span class="poster-kicker">BIO-LAB THRILLER ESCAPE</span>
-            <span class="poster-title">금요일 밤 11시의 비밀</span>
+            <span class="poster-kicker">LAB ESCAPE + SURVIVAL · 3D</span>
+            <span class="poster-title">랩실 문이 밖에서 잠겼다</span>
             <span class="poster-clock">23:00</span>
             <span class="thumb-label">[GAME // 03]</span>
           </div>
           <div class="project-body">
-            <h3 class="project-title">학부연구생 방탈출</h3>
-            <p class="project-meta">🔦 UV 손전등 · 카운트다운 · 엔딩 4개</p>
-            <p class="project-desc">금요일 밤 11시, 출입카드를 두고 온 랩실에서 사라진 데이터의 진실을 찾아 탈출하는 방탈출 게임</p>
+            <h3 class="project-title">랩실에 누구 있나</h3>
+            <p class="project-meta">🔦 1부 방탈출 · 2부 새벽 6시까지 버티기 · 3D</p>
+            <p class="project-desc">금요일 밤 잠긴 랩실에서 증거를 찾고, 정전된 같은 방에서 새벽 6시까지 버티는 3D 게임</p>
             <div class="project-actions">
               <a href="https://posot-it.github.io/UGRA/lab-escape/" target="_blank" rel="noopener" class="btn btn-warm" data-play>플레이하기 ↗</a>
               <a href="https://github.com/posot-it/UGRA" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
@@ -335,18 +341,95 @@
           </div>
           <div class="project-body">
             <h3 class="project-title">카코토피아 게임</h3>
-            <p class="project-meta">📖 게임 4종 · 결말 수집</p>
-            <p class="project-desc">웹소설 『카코토피아』 세계관 게임 4종 (성향 테스트·관제실 3주·유니밋의 하루·훔의 하루)</p>
+            <p class="project-meta">📖 게임 5종 · 결말 수집 · 소설 리더</p>
+            <p class="project-desc">웹소설 『카코토피아』 세계관 게임 5종 (성향 테스트·관제실 3주·유니밋의 하루·훔의 하루·주운 폰)</p>
             <div class="project-actions">
               <a href="https://posot-it.github.io/kakotopia-games/" target="_blank" rel="noopener" class="btn btn-warm" data-play>플레이하기 ↗</a>
               <a href="https://github.com/posot-it/kakotopia-games" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
             </div>
           </div>
         </article>
+        <article class="project-card" data-cat="story">
+          <div class="project-thumb poster-thumb" aria-hidden="true">
+            <span class="poster-kicker">LIFE SIMULATION ×3</span>
+            <span class="poster-title">대학원생부터 원자 하나까지</span>
+            <span class="poster-icon">🧬</span>
+            <span class="thumb-label">[GAME // 05]</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Life Sim 인생 시뮬레이션</h3>
+            <p class="project-meta">🧬 3편 · 선택형 사건 · 엔딩 17종 도감</p>
+            <p class="project-desc">대학원생 LAB NOTE #404부터 탄소 원자·우주 원자의 일생까지, 인생 시뮬레이션 모음</p>
+            <div class="project-actions">
+              <a href="https://posot-it.github.io/game-trial/life-sim/" target="_blank" rel="noopener" class="btn btn-warm" data-play>플레이하기 ↗</a>
+              <a href="https://github.com/posot-it/game-trial" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card" data-cat="horror">
+          <div class="project-thumb has-shot">
+            <img src="../src/assets/thumbs/blanket.jpg" alt="이불 밖은 금지 시작 화면" loading="lazy" width="640" height="400" />
+            <span class="thumb-label">[GAME // 06]</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">이불 밖은 금지</h3>
+            <p class="project-meta">🛏 약 2분 · 3D · 소리 켜고 하기</p>
+            <p class="project-desc">새벽 3시, 방문 밖이 조용해질 때까지 이불 밖으로 나오지 않고 버티는 3D 호러</p>
+            <div class="project-actions">
+              <a href="https://posot-it.github.io/game-trial/horror-blanket/" target="_blank" rel="noopener" class="btn btn-warm" data-play>플레이하기 ↗</a>
+              <a href="https://github.com/posot-it/game-trial" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card" data-cat="horror">
+          <div class="project-thumb has-shot">
+            <img src="../src/assets/thumbs/missed23.jpg" alt="부재중 23통 표지" loading="lazy" width="640" height="400" />
+            <span class="thumb-label">[GAME // 07]</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">부재중 23통</h3>
+            <p class="project-meta">📱 휴대폰 화면 · 결말 6개</p>
+            <p class="project-desc">캘린더 일정을 누르면 부재중 전화와 문자가 쏟아지는 휴대폰 화면 속 공포 이야기</p>
+            <div class="project-actions">
+              <a href="https://posot-it.github.io/game-trial/missed-23/" target="_blank" rel="noopener" class="btn btn-warm" data-play>플레이하기 ↗</a>
+              <a href="https://github.com/posot-it/game-trial" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card" data-cat="horror">
+          <div class="project-thumb has-shot">
+            <img src="../src/assets/thumbs/nightlab.jpg" alt="야간 접수 표지" loading="lazy" width="640" height="400" />
+            <span class="thumb-label">[GAME // 08]</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">야간 접수</h3>
+            <p class="project-meta">🧪 밤 근무 분석실 · 결말 4개</p>
+            <p class="project-desc">막아 둔 투입구로 들어온 쪽지에 답하며 누구를 믿을지 고르는 분석실 공포 이야기</p>
+            <div class="project-actions">
+              <a href="https://posot-it.github.io/game-trial/night-lab/" target="_blank" rel="noopener" class="btn btn-warm" data-play>플레이하기 ↗</a>
+              <a href="https://github.com/posot-it/game-trial" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card" data-cat="horror">
+          <div class="project-thumb has-shot">
+            <img src="../src/assets/thumbs/live20.jpg" alt="20초 먼저 표지" loading="lazy" width="640" height="400" />
+            <span class="thumb-label">[GAME // 09]</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">20초 먼저</h3>
+            <p class="project-meta">🔴 라이브 방송 · 결말 6개</p>
+            <p class="project-desc">시청자가 20초 먼저 본다. 댓글이 알려 준 일이 내 화면에서 진짜로 일어나는 공포 게임</p>
+            <div class="project-actions">
+              <a href="https://posot-it.github.io/game-trial/live-20/" target="_blank" rel="noopener" class="btn btn-warm" data-play>플레이하기 ↗</a>
+              <a href="https://github.com/posot-it/game-trial" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
+            </div>
+          </div>
+        </article>
         <article class="project-card" data-cat="mini">
           <div class="project-thumb has-shot">
             <img src="../src/assets/thumbs/bungeo.jpg" alt="붕어빵 굽기 게임 시작 화면" loading="lazy" width="640" height="400" />
-            <span class="thumb-label">[GAME // 05]</span>
+            <span class="thumb-label">[GAME // 10]</span>
           </div>
           <div class="project-body">
             <h3 class="project-title">붕어빵 굽기</h3>
@@ -358,10 +441,25 @@
             </div>
           </div>
         </article>
+        <article class="project-card" data-cat="mini">
+          <div class="project-thumb has-shot">
+            <img src="../src/assets/thumbs/humantest.jpg" alt="인간 인증 시험 첫 화면" loading="lazy" width="640" height="400" />
+            <span class="thumb-label">[GAME // 11]</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">인간 인증 시험</h3>
+            <p class="project-meta">🤖 10문항 · 약 2분</p>
+            <p class="project-desc">"로봇이 아닙니다"를 직접 증명해 보는 엉뚱한 인간력 테스트. 아직 합격자가 없어요</p>
+            <div class="project-actions">
+              <a href="https://posot-it.github.io/game-trial/human-test/" target="_blank" rel="noopener" class="btn btn-warm" data-play>플레이하기 ↗</a>
+              <a href="https://github.com/posot-it/game-trial" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
+            </div>
+          </div>
+        </article>
         <article class="project-card" data-cat="study">
           <div class="project-thumb has-shot">
             <img src="../src/assets/thumbs/hwabungi.jpg" alt="화분기 실기 작업형 시뮬레이션 첫 화면" loading="lazy" width="640" height="400" />
-            <span class="thumb-label">[TOOL // 06]</span>
+            <span class="thumb-label">[TOOL // 12]</span>
           </div>
           <div class="project-body">
             <h3 class="project-title">화분기 작업형 시뮬</h3>
@@ -376,7 +474,7 @@
         <article class="project-card" data-cat="study">
           <div class="project-thumb has-shot">
             <img src="../src/assets/thumbs/pipette.jpg" alt="피펫·저울 손 연습 화면" loading="lazy" width="640" height="400" />
-            <span class="thumb-label">[TOOL // 07]</span>
+            <span class="thumb-label">[TOOL // 13]</span>
           </div>
           <div class="project-body">
             <h3 class="project-title">피펫·저울 손 연습</h3>
@@ -385,6 +483,50 @@
             <div class="project-actions">
               <a href="https://hwabungi-pt-sim.vercel.app/pipette.html" target="_blank" rel="noopener" class="btn btn-warm" data-play>플레이하기 ↗</a>
               <a href="https://github.com/posot-it/hwabungi-sim" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="paper-card">
+      <div class="section-header">
+        <h2 class="section-title">🧰 Little Tools (생활 도구)</h2>
+        <span class="section-badge">매일 쓰려고 만든 것</span>
+      </div>
+      <p class="section-lead">
+        게임은 아니지만, 내가 쓰려고 만든 작은 도구들이에요.
+      </p>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-thumb has-shot">
+            <img src="../src/assets/thumbs/diary.jpg" alt="2027 다이어리 속지 화면" loading="lazy" width="640" height="400" />
+            <span class="thumb-label">[TOOL]</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">2027 다이어리</h3>
+            <p class="project-meta">📒 로그인 없이 · 폰·PC 잇기</p>
+            <p class="project-desc">단추를 풀고 표지를 넘겨 일정, 할 일, 시간표, 습관, 기분을 적는 2027년 웹 다이어리</p>
+            <div class="project-actions">
+              <a href="https://posot-it.github.io/trial/diary-2027/" target="_blank" rel="noopener" class="btn btn-warm">열어 보기 ↗</a>
+              <a href="https://github.com/posot-it/trial" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-thumb poster-thumb" style="background: radial-gradient(circle at 70% 30%, rgba(255, 196, 120, 0.35), transparent 45%), #2a1c14" aria-hidden="true">
+            <span class="poster-kicker">ALBUM DRAWER</span>
+            <span class="poster-title">오늘 기분에 맞는 앨범 한 장</span>
+            <span class="poster-icon">💿</span>
+            <span class="thumb-label">[TOOL]</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">앨범 서랍</h3>
+            <p class="project-meta">💿 재킷으로 고르기 · 노션 임베드</p>
+            <p class="project-desc">지금 기분에 맞는 앨범을 재킷으로 골라 바로 틀어 두는 LP 선반. 내 서랍도 만들 수 있어요</p>
+            <div class="project-actions">
+              <a href="https://posot-it.github.io/trial/album-drawer/" target="_blank" rel="noopener" class="btn btn-warm">열어 보기 ↗</a>
+              <a href="https://github.com/posot-it/trial" target="_blank" rel="noopener" class="btn btn-outline">코드 보기</a>
             </div>
           </div>
         </article>
