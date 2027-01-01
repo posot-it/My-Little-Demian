@@ -1,0 +1,159 @@
+/* ── 연구 노트·블로그 글 목록 ───────────────── */
+.entry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.entry-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--paper-sub);
+  border: 1px solid var(--line-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 3px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+a.entry-item:hover {
+  background: #f0ece1;
+}
+
+.entry-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.entry-meta {
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+}
+
+.entry-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+.entry-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+/* 아직 안 올린 글은 살짝 흐리게 */
+.pending {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  color: var(--ink-muted);
+  border: 1px dashed var(--ink-muted);
+  border-radius: 3px;
+}
+
+.entry-item.is-pending .entry-title {
+  color: var(--ink-muted);
+}
+
+/* ── CV 표 ─────────────────────────────────── */
+.cv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.cv-table th,
+.cv-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border-bottom: 1px solid #d9e0e6;
+}
+
+.cv-table th {
+  width: 140px;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.cv-list {
+  list-style: none;
+}
+
+.cv-list li::before {
+  content: '• ';
+}
+
+/* ── 브이로그 카드 ─────────────────────────── */
+.vlog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.vlog-card {
+  display: block;
+  overflow: hidden;
+  background: var(--paper-sub);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.vlog-thumb {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: var(--border-ink);
+  color: var(--paper-bg);
+}
+
+.play-circle {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+}
+
+.vlog-info {
+  padding: 14px;
+}
+
+.vlog-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.vlog-date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 640px) {
+  .cv-table th {
+    width: 100px;
+  }
+}

@@ -1,0 +1,206 @@
+/* ── 공통 색과 글꼴 ───────────────────────────── */
+:root {
+  --bg-grid: #f4f1ea;
+  --paper-bg: #fffdf9;
+  --paper-sub: #f9f6ef;
+  --ink-main: #1e242b;
+  --ink-muted: #525d68;
+  --border-ink: #2c353d;
+  --highlight: #f7e199;
+  --tape-color: rgba(235, 226, 203, 0.78);
+  --shadow-paper: 3px 4px 0 rgba(44, 53, 61, 0.14);
+  --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --study: #235789;
+  --study-tool: #216869;
+  --warm: #c85a32;
+  --mustard: #d99b26;
+
+  /* 공책마다 아래 값만 바꿔 끼운다 */
+  --grid-line: rgba(43, 91, 132, 0.09);
+  --accent: var(--study);
+  --play: var(--study-tool);
+  --thumb-bg: #eef3f7;
+  --thumb-dot: #b8c7d4;
+  --line-soft: #cbd2d9;
+}
+
+/* 연구·공부 공책: 파란 잉크 */
+.theme-study {
+  --accent: var(--study);
+  --play: var(--study-tool);
+}
+
+/* 개인 작업실: 주황 잉크 */
+.theme-personal {
+  --grid-line: rgba(200, 90, 50, 0.08);
+  --paper-sub: #faf5ec;
+  --highlight: #fbe09c;
+  --accent: var(--warm);
+  --play: var(--warm);
+  --thumb-bg: #fdf3ea;
+  --thumb-dot: #e0bfa8;
+  --line-soft: #d6cbb9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink-main);
+  background: var(--bg-grid);
+  line-height: 1.65;
+}
+
+/* 모눈종이 배경. body가 아니라 .page에 깔아야 공책마다 줄 색을 바꿀 수 있다 */
+.page {
+  min-height: 100vh;
+  padding: 24px 16px 64px;
+  background-color: var(--bg-grid);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.notebook-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.highlight {
+  background: linear-gradient(180deg, transparent 55%, var(--highlight) 55%);
+  padding: 0 2px;
+}
+
+/* ── 종이 카드와 마스킹 테이프 ─────────────────── */
+.paper-card {
+  position: relative;
+  background: var(--paper-bg);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 4px;
+  padding: 28px;
+  box-shadow: var(--shadow-paper);
+  margin-bottom: 24px;
+}
+
+.tape::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 110px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-1.5deg);
+  background: var(--tape-color);
+  border-left: 1px dashed rgba(0, 0, 0, 0.12);
+  border-right: 1px dashed rgba(0, 0, 0, 0.12);
+}
+
+.theme-personal .tape::before {
+  transform: translateX(-50%) rotate(1.2deg);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1.5px dashed var(--line-soft);
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  background: var(--paper-sub);
+  border: 1px solid var(--border-ink);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.section-lead {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+}
+
+/* ── 버튼 ─────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 9px 16px;
+  border: 1.5px solid var(--border-ink);
+  border-radius: 4px;
+  color: var(--ink-main);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 var(--border-ink);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-play {
+  background: var(--play);
+  color: #fff;
+}
+
+.btn-outline {
+  background: var(--paper-bg);
+}
+
+.btn-small {
+  padding: 4px 11px;
+  font-size: 0.8rem;
+}
+
+.text-link {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.page-footer {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-top: 36px;
+}
